@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project 29: The Rohitha Mystery</title>
+<!-- Tailwind CSS CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Cinzel, Special Elite, Crimson Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            typewriter: ['"Special Elite"', 'Courier New', 'monospace'],
+            crimson: ['"Crimson Pro"', 'serif']
+          },
+          colors: {
+            espresso: '#1e1814',
+            darkEspresso: '#2B2420',
+            manila: '#F5EBD6',
+            manilaLight: '#fbf5e8',
+            terracotta: '#C84B31',
+            antiqueGold: '#D4AF37',
+            vintageBrass: '#C5A059'
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      background-color: #080605;
+      color: #F5EBD6;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Living Detective Room Backdrop */
+    .room-parallax-bg {
+      position: absolute;
+      inset: -5%;
+      width: 110%;
+      height: 110%;
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA24sxtpS1Gf6Zgr93-qjNZh_jntINO2LJdoEQSGM1mf8ZQhWRKJEQEyp4w1Wis2qs4nFLy3eJ6_MHsBUoauf3c2rfpIH-awAD0ELQ2rf25tuKGU9-40A2Ph3XgxxtppQnvwWksle_leDO-smdqDS6y--JImfZAgDd7M8P1-mKvlK7Q_gWN08tC-zbiDXrYawpG2ROQNFoANvtBgq2a2BXkHZ0cGVO9igCPfQCWCQjcDMvHZkKYBL3VFw');
+      background-size: cover;
+      background-position: center 38%;
+      animation: cameraPush 20s ease-in-out infinite alternate;
+      transform-origin: center center;
+      will-change: transform, filter;
+      filter: contrast(108%) brightness(92%) saturate(106%);
+    }
+
+    @keyframes cameraPush {
+      0% { transform: scale(1.01) translate(0, 0); }
+      50% { transform: scale(1.05) translate(-0.4%, -0.3%); }
+      100% { transform: scale(1.03) translate(0.3%, 0.4%); }
+    }
+
+    /* Initial Room Light-Up Sequence */
+    .room-light-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 48% 46%, rgba(255, 195, 95, 0.45) 0%, rgba(212, 175, 55, 0.18) 32%, rgba(10, 7, 5, 0.78) 70%, rgba(4, 3, 2, 0.96) 100%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      opacity: 0;
+      animation: lampIgnition 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s;
+    }
+
+    @keyframes lampIgnition {
+      0% { opacity: 0; transform: scale(0.92); }
+      20% { opacity: 0.15; }
+      25% { opacity: 0.08; }
+      35% { opacity: 0.4; }
+      40% { opacity: 0.25; }
+      60% { opacity: 0.85; transform: scale(1.01); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Ambient Warm Lamp Lighting Glows */
+    .lamp-glow-warm-1 {
+      position: absolute;
+      top: 42%;
+      left: 19%;
+      width: 48vw;
+      height: 48vw;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 185, 75, 0.45) 0%, rgba(212, 175, 55, 0.18) 40%, rgba(0, 0, 0, 0) 72%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: warmFlicker 7.4s infinite ease-in-out;
+    }
+
+    .lamp-glow-warm-2 {
+      position: absolute;
+      top: 38%;
+      right: 27%;
+      width: 42vw;
+      height: 42vw;
+      transform: translate(50%, -50%);
+      background: radial-gradient(circle, rgba(255, 195, 90, 0.38) 0%, rgba(200, 75, 49, 0.15) 44%, rgba(0, 0, 0, 0) 72%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: warmFlicker 8.6s infinite ease-in-out 1.5s;
+    }
+
+    @keyframes warmFlicker {
+      0%, 100% { opacity: 0.96; }
+      28% { opacity: 0.86; }
+      30% { opacity: 0.72; }
+      32% { opacity: 0.98; }
+      64% { opacity: 0.90; }
+      65% { opacity: 0.78; }
+      67% { opacity: 1; }
+    }
+
+    /* Subtle Film Grain */
+    .vintage-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background-image: radial-gradient(rgba(255,255,255,0.4) 1px, transparent 0);
+      background-size: 3px 3px;
+      mix-blend-mode: overlay;
+    }
+
+    /* Typewriter Cursor */
+    .blinking-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: #D4AF37;
+      margin-left: 3px;
+      vertical-align: -0.16em;
+      box-shadow: 0 0 8px #D4AF37;
+      animation: blinkCursor 0.75s infinite step-start;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    /* Envelope & 3D Unsealing Animation */
+    .envelope-3d-scene {
+      perspective: 1200px;
+    }
+
+    .envelope-body {
+      background: linear-gradient(145deg, #e4d5be 0%, #d1bc9b 55%, #ba9f79 100%);
+      box-shadow: 
+        0 24px 50px -10px rgba(0,0,0,0.85),
+        0 8px 24px rgba(0,0,0,0.7),
+        inset 0 1px 2px rgba(255,255,255,0.45),
+        inset 0 -1px 3px rgba(0,0,0,0.35);
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Two-Part Cracking Wax Seal */
+    .wax-seal-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      z-index: 35;
+      cursor: pointer;
+    }
+
+    .wax-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+
+    .wax-half-left {
+      left: 0;
+    }
+
+    .wax-half-right {
+      right: 0;
+    }
+
+    .wax-disc {
+      position: absolute;
+      top: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 32%, #ea3b1f 0%, #b21e0d 55%, #600c05 100%);
+      box-shadow: 
+        0 4px 12px rgba(0,0,0,0.65), 
+        inset 0 2px 3px rgba(255,255,255,0.45),
+        inset 0 -2px 4px rgba(0,0,0,0.75),
+        0 0 14px rgba(200, 75, 49, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wax-half-left .wax-disc {
+      left: 0;
+    }
+
+    .wax-half-right .wax-disc {
+      right: 0;
+    }
+
+    /* Crack Fracture Line */
+    .wax-seal-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 50%;
+      width: 1px;
+      background: rgba(40, 5, 2, 0.6);
+      transform: translateX(-50%);
+      opacity: 0.3;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Unsealing active: Seal splits apart */
+    .unsealing-active .wax-half-left {
+      transform: translate(-18px, -6px) rotate(-18deg) scale(0.95);
+      opacity: 0;
+    }
+
+    .unsealing-active .wax-half-right {
+      transform: translate(18px, 6px) rotate(18deg) scale(0.95);
+      opacity: 0;
+    }
+
+    .unsealing-active .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 10;
+      transition-delay: 0.15s;
+    }
+
+    /* Rising Letter Inside Envelope */
+    .envelope-pocket-front {
+      clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(175deg, #d8c2a3 0%, #c4ab87 100%);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .letter-paper-rising {
+      background: #F7EFE1;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.6);
+      transform: translateY(0) scale(1) rotate(0deg);
+      transition: transform 1.2s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 1s ease;
+    }
+
+    .unsealing-active .letter-paper-rising {
+      transform: translateY(-85px) scale(1.1) rotate(-1.5deg);
+      box-shadow: 0 32px 64px rgba(0,0,0,0.85);
+      z-index: 45;
+      transition-delay: 0.35s;
+    }
+
+    /* Master Action Button */
+    .antique-brass-btn {
+      background: linear-gradient(180deg, #3d3027 0%, #221813 60%, #150f0c 100%);
+      box-shadow: 
+        0 14px 30px -4px rgba(0, 0, 0, 0.85),
+        0 0 0 1.5px rgba(212, 175, 55, 0.65),
+        inset 0 1px 1.5px rgba(255, 235, 175, 0.35),
+        inset 0 -2px 4px rgba(0,0,0,0.6);
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .antique-brass-btn:not(:disabled):hover {
+      box-shadow: 
+        0 18px 38px -4px rgba(200, 75, 49, 0.5),
+        0 0 0 1.5px rgba(245, 195, 95, 0.95),
+        inset 0 1px 2px rgba(255, 245, 210, 0.5),
+        0 0 24px rgba(212, 175, 55, 0.45);
+      transform: translateY(-2.5px) scale(1.02);
+    }
+    .antique-brass-btn:not(:disabled):active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 
+        0 6px 14px rgba(0, 0, 0, 0.9),
+        0 0 0 1.5px rgba(212, 175, 55, 0.8);
+    }
+    .antique-brass-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+      filter: grayscale(20%);
+    }
+
+    /* Fullscreen Parchment Takeover Curtain */
+    #fullscreen-parchment-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: #F5EBD6;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(245, 235, 214, 1) 0%, rgba(232, 218, 191, 0.95) 70%, rgba(205, 185, 150, 0.98) 100%),
+        radial-gradient(circle at 15% 20%, rgba(138, 70, 30, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(120, 80, 20, 0.06) 0%, transparent 45%);
+      box-shadow: inset 0 0 100px rgba(110, 75, 35, 0.25);
+      clip-path: circle(0% at 50% 60%);
+      transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #fullscreen-parchment-curtain.expanded {
+      clip-path: circle(160% at 50% 60%);
+      pointer-events: auto;
+    }
+
+    /* Deckled aged border inside parchment */
+    .parchment-border {
+      position: absolute;
+      inset: 20px;
+      border: 2px dashed rgba(160, 115, 65, 0.4);
+      pointer-events: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen font-crimson overflow-hidden bg-[#080605]" id="detective-landing">
+<!-- ========================================================= -->
+<!-- 1. LIVING DETECTIVE ROOM BACKGROUND & LIGHTING            -->
+<!-- ========================================================= -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none" id="backdrop-container">
+<!-- Parallax Room Layer with Cinematic Push -->
+<div class="room-parallax-bg" id="camera-parallax"></div>
+<!-- Lamp Ignition Illuminating Overlay -->
+<div class="room-light-overlay"></div>
+<!-- Soft Moody Vignette Shading -->
+<div class="absolute inset-0" style="background: radial-gradient(ellipse at center, rgba(12, 9, 7, 0.12) 20%, rgba(8, 6, 5, 0.65) 68%, rgba(2, 2, 2, 0.95) 100%);"></div>
+<!-- Warm Spotlights -->
+<div class="lamp-glow-warm-1"></div>
+<div class="lamp-glow-warm-2"></div>
+<!-- Atmospheric Floating Dust Motes -->
+<canvas class="absolute inset-0 z-10 pointer-events-none" id="dust-canvas"></canvas>
+<!-- Vintage Grain Texture -->
+<div class="vintage-grain z-10"></div>
+</div>
+<!-- ========================================================= -->
+<!-- 2. MINIMAL TOP AUDIO BAR                                  -->
+<!-- ========================================================= -->
+<header class="absolute top-0 inset-x-0 z-40 flex items-center justify-between px-6 sm:px-10 py-5 bg-gradient-to-b from-black/80 via-black/30 to-transparent pointer-events-auto">
+<!-- Brand Mark -->
+<div class="flex items-center space-x-2.5 opacity-90">
+<span class="w-2 h-2 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_#ef4444]"></span>
+<span class="font-cinzel text-xs tracking-[0.25em] font-bold text-amber-200 uppercase">
+        PROJECT 29 <span class="text-amber-500/60 font-light hidden sm:inline">| CONFIDENTIAL</span>
+</span>
+</div>
+<!-- Audio Toggle Button ("SOUND: OFF" default) -->
+<button class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-sm border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[11px] font-typewriter text-amber-200 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.5)] active:scale-95" id="sound-btn" title="Toggle Environmental Audio">
+<svg class="w-3.5 h-3.5 text-neutral-400 transition-colors" fill="none" id="sound-icon-off" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<svg class="w-3.5 h-3.5 text-amber-400 hidden transition-colors" fill="none" id="sound-icon-on" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="tracking-wider uppercase" id="sound-label">SOUND: OFF</span>
+</button>
+</header>
+<!-- ========================================================= -->
+<!-- 3. CENTRAL IMMERSIVE HERO STAGE                           -->
+<!-- ========================================================= -->
+<main class="relative z-30 w-full h-full flex flex-col items-center justify-center px-4 pt-12 pb-6 pointer-events-auto">
+<!-- Title & Typography Header Section -->
+<div class="relative w-full max-w-3xl flex flex-col items-center text-center transition-all duration-1000 transform opacity-0 translate-y-4" id="hero-header-box">
+<!-- Subtle glow backdrop for text legibility without blocking cards -->
+<div class="absolute -inset-10 sm:-inset-16 bg-radial-gradient from-black/80 via-black/45 to-transparent blur-2xl -z-10 pointer-events-none rounded-full"></div>
+<!-- Main Title -->
+<div class="space-y-1 sm:space-y-2">
+<span class="block font-cinzel text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.42em] text-[#D4AF37] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          PROJECT 29
+        </span>
+<h1 class="font-cinzel text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-black uppercase tracking-[0.14em] leading-tight text-[#F5EBD6] drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
+          THE ROHITHA <span class="text-terracotta inline-block drop-shadow-[0_4px_14px_rgba(200,75,49,0.55)]">MYSTERY</span>
+</h1>
+</div>
+<!-- Antique Brass Center Divider Accent -->
+<div class="flex items-center justify-center space-x-3 my-3 sm:my-3.5 opacity-90">
+<span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent via-[#D4AF37] to-[#D4AF37]/80"></span>
+<span class="w-2.5 h-2.5 rotate-45 border border-[#D4AF37] bg-[#C84B31]/80 shadow-[0_0_8px_rgba(212,175,55,0.7)]"></span>
+<span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent via-[#D4AF37] to-[#D4AF37]/80"></span>
+</div>
+<!-- Typewriter Subtitles with Blinking Amber Cursor -->
+<div class="min-h-[54px] sm:min-h-[62px] flex flex-col items-center justify-center font-typewriter text-[#eddcc4] text-sm sm:text-base md:text-lg tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] max-w-xl mx-auto space-y-1">
+<div class="min-h-[24px]" id="typewriter-line-1"></div>
+<div class="min-h-[24px] text-amber-200/90 italic" id="typewriter-line-2"></div>
+</div>
+<!-- HIGH-FIDELITY REALISTIC ENVELOPE -->
+<div class="envelope-3d-scene relative mt-5 sm:mt-6 w-72 sm:w-80 h-40 sm:h-44 flex items-center justify-center cursor-pointer group" id="envelope-container" title="Click to examine envelope">
+<!-- Ambient Desk Shadow -->
+<div class="absolute -bottom-4 inset-x-4 h-8 bg-black/85 blur-md rounded-full transform scale-95 group-hover:scale-105 transition-transform duration-500"></div>
+<!-- The Folded Envelope Body -->
+<div class="relative w-full h-full envelope-body rounded-md border border-[#c1a986] overflow-visible flex items-center justify-center" id="envelope-shell">
+<!-- Manila Envelope Texture Detail Lines -->
+<div class="absolute inset-0 border border-amber-900/15 pointer-events-none rounded-md"></div>
+<!-- Diagonal seams -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,0 L50,55 L100,0" fill="none" stroke="#684f33" stroke-width="1.2"></path>
+<path d="M0,100 L45,48" fill="none" stroke="#684f33" stroke-width="1"></path>
+<path d="M100,100 L55,48" fill="none" stroke="#684f33" stroke-width="1"></path>
+</svg>
+<!-- Rising Cream Letter Paper -->
+<div class="letter-paper-rising absolute inset-x-3 inset-y-2 rounded p-3.5 text-[#2B2420] pointer-events-none z-10 flex flex-col justify-between border border-[#d6bfa0]" id="inside-letter-card">
+<div class="flex items-center justify-between border-b border-[#cca878]/60 pb-1 font-typewriter text-[9px] text-[#70563e]">
+<span>CONFIDENTIAL // PROJECT 29</span>
+<span>FILE: R-29</span>
+</div>
+<div class="font-cinzel text-center my-auto py-1">
+<span class="text-xs uppercase tracking-widest text-[#853422] font-black block">DEAR ROHITHA</span>
+<p class="font-crimson italic text-xs text-[#4a3a2f] mt-0.5">Your secret investigation begins now...</p>
+</div>
+<div class="text-[8px] font-typewriter text-center text-[#806c58] tracking-widest uppercase flex items-center justify-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
+<span>RESTRICTED ACCESS</span>
+</div>
+</div>
+<!-- Envelope Pocket Front Cutout -->
+<div class="absolute inset-0 envelope-pocket-front rounded-b-md z-20 pointer-events-none"></div>
+<!-- Top Fold Flap (3D perspective flap) -->
+<div class="envelope-flap absolute top-0 inset-x-0 h-1/2 pointer-events-none z-30" id="envelope-flap">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 50">
+<polygon fill="#d3bf9f" points="0,0 100,0 50,50" stroke="#af936c" stroke-width="0.8"></polygon>
+</svg>
+</div>
+<!-- Stamped Label Badge "PROJECT 29" -->
+<div class="absolute bottom-2.5 left-3 z-30 px-2 py-0.5 rounded bg-black/60 border border-amber-500/40 text-[9px] font-typewriter tracking-widest text-amber-200">
+            PROJECT 29
+          </div>
+<!-- REALISTIC TWO-PART EMBOSSED WAX SEAL WITH FRACTURE LINE -->
+<div class="wax-seal-wrapper group" id="wax-seal-component">
+<!-- Left Half of Seal -->
+<div class="wax-half wax-half-left">
+<div class="wax-disc">
+<span class="font-cinzel font-black text-amber-100 text-sm tracking-wider pr-[18px]">R</span>
+</div>
+</div>
+<!-- Right Half of Seal -->
+<div class="wax-half wax-half-right">
+<div class="wax-disc">
+<span class="font-cinzel font-black text-amber-100 text-sm tracking-wider pl-[14px]">29</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MAIN ACTION BUTTON -->
+<div class="mt-6 sm:mt-7 z-30 flex flex-col items-center">
+<button class="antique-brass-btn group relative inline-flex items-center justify-center gap-3.5 px-8 sm:px-11 py-3.5 sm:py-4 rounded-md text-[#F5EBD6] font-cinzel text-sm sm:text-base font-bold tracking-[0.2em] uppercase focus:outline-none" id="cta-open-file">
+<!-- Antique Brass Clasp / Seal Icon -->
+<span class="w-6 h-6 rounded-full bg-radial-gradient from-terracotta to-[#75170c] border border-amber-300/50 flex items-center justify-center text-[9px] font-cinzel font-black text-amber-100 group-hover:rotate-12 transition-transform duration-300 shadow-sm" id="btn-icon">
+            ✦
+          </span>
+<span class="relative z-10 text-amber-100 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]" id="btn-text">
+            OPEN THE SECRET FILE
+          </span>
+<svg class="w-4 h-4 text-[#D4AF37] transform group-hover:translate-x-1.5 transition-transform duration-300" fill="none" id="btn-arrow" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+</button>
+<p class="mt-2.5 text-[11px] font-typewriter text-amber-200/60 uppercase tracking-[0.18em]" id="tap-instruction">
+          ✦ Tap to Break Seal &amp; Uncover Evidence ✦
+        </p>
+</div>
+</div>
+</main>
+<!-- ========================================================= -->
+<!-- 4. FULLSCREEN SEAMLESS PARCHMENT TRANSITION CURTAIN       -->
+<!-- ========================================================= -->
+<div id="fullscreen-parchment-curtain">
+<div class="parchment-border"></div>
+<div class="relative z-10 max-w-xl px-6 text-center text-[#2B2420] flex flex-col items-center opacity-0 transition-opacity duration-700 delay-300" id="parchment-content">
+<!-- Wax Emblem Stamp on Unfolded Parchment -->
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-700 to-[#871d10] border-2 border-amber-600/40 text-amber-100 flex items-center justify-center font-cinzel text-xl font-black mb-4 shadow-[0_4px_20px_rgba(135,29,16,0.35)]">
+        R29
+      </div>
+<span class="font-typewriter text-xs uppercase tracking-[0.3em] text-[#853422] font-semibold block mb-1">
+        CONFIDENTIAL DOSSIER UNSEALED
+      </span>
+<!-- Seamless Ready State Hook -->
+<h2 class="font-cinzel text-3xl sm:text-4xl font-black text-[#1e1814] mb-3 tracking-wide uppercase">
+        Hiiii Rohithaaaa!!
+      </h2>
+<p class="text-[#4a3a2f] text-base sm:text-lg leading-relaxed mb-8 font-crimson italic max-w-md">
+        The envelope has been unsealed. All evidence, secret notes, and pins on your investigation board are now unlocked...
+      </p>
+<div class="flex items-center gap-4">
+<!-- Replay Animation Button -->
+<button class="px-5 py-2.5 rounded bg-transparent border border-[#806c58]/60 text-[#70563e] hover:text-[#2B2420] hover:border-[#2B2420] font-cinzel text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2" id="replay-btn">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          Replay Intro
+        </button>
+</div>
+</div>
+</div>
+<!-- ========================================================= -->
+<!-- 5. JAVASCRIPT: SOUND SYNTH, TYPEWRITER, & TRANSITION       -->
+<!-- ========================================================= -->
+<script>
+    // --- 1. Synthesized WebAudio Engine ---
+    class DetectiveAudioManager {
+      constructor() {
+        this.ctx = null;
+        this.enabled = false;
+        this.humNode = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      startLampHum() {
+        if (!this.enabled || !this.ctx || this.humNode) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(60, this.ctx.currentTime);
+          gain.gain.setValueAtTime(0.012, this.ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          this.humNode = { osc, gain };
+        } catch(e) {}
+      }
+
+      stopLampHum() {
+        if (this.humNode) {
+          try {
+            this.humNode.osc.stop();
+            this.humNode.osc.disconnect();
+          } catch(e) {}
+          this.humNode = null;
+        }
+      }
+
+      playTypewriterClick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const bufferSize = this.ctx.sampleRate * 0.035;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 2200 + Math.random() * 500;
+        filter.Q.value = 3.2;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.035);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+
+      playWaxCrack() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        // Snapping wax sound
+        const osc = this.ctx.createOscillator();
+        const crackGain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(360, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(70, this.ctx.currentTime + 0.16);
+
+        crackGain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+        crackGain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.17);
+
+        osc.connect(crackGain);
+        crackGain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.18);
+      }
+
+      playPaperSwoosh() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const duration = 0.5;
+        const bufferSize = this.ctx.sampleRate * duration;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / bufferSize);
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(600, this.ctx.currentTime);
+        filter.frequency.linearRampToValueAtTime(1600, this.ctx.currentTime + 0.25);
+        filter.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + duration);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.01, this.ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.24, this.ctx.currentTime + 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+    }
+
+    const audio = new DetectiveAudioManager();
+
+    // Sound toggle UI
+    const soundBtn = document.getElementById('sound-btn');
+    const soundIconOff = document.getElementById('sound-icon-off');
+    const soundIconOn = document.getElementById('sound-icon-on');
+    const soundLabel = document.getElementById('sound-label');
+
+    soundBtn.addEventListener('click', () => {
+      audio.enabled = !audio.enabled;
+      if (audio.enabled) {
+        audio.init();
+        audio.startLampHum();
+        soundIconOff.classList.add('hidden');
+        soundIconOn.classList.remove('hidden');
+        soundLabel.textContent = 'SOUND: ON';
+        soundBtn.classList.add('border-amber-400', 'text-amber-300', 'bg-amber-950/40');
+        audio.playTypewriterClick();
+      } else {
+        audio.stopLampHum();
+        soundIconOff.classList.remove('hidden');
+        soundIconOn.classList.add('hidden');
+        soundLabel.textContent = 'SOUND: OFF';
+        soundBtn.classList.remove('border-amber-400', 'text-amber-300', 'bg-amber-950/40');
+      }
+    });
+
+    // --- 2. Golden Dust Particles Canvas ---
+    (function initDust() {
+      const canvas = document.getElementById('dust-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const count = 48;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      class DustMote {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.radius = Math.random() * 1.6 + 0.4;
+          this.vx = (Math.random() - 0.5) * 0.22 + 0.06;
+          this.vy = -(Math.random() * 0.32 + 0.1);
+          this.alpha = Math.random() * 0.5 + 0.15;
+          this.fadingIn = Math.random() > 0.5;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.fadingIn) {
+            this.alpha += 0.006;
+            if (this.alpha >= 0.7) this.fadingIn = false;
+          } else {
+            this.alpha -= 0.006;
+            if (this.alpha <= 0.15) this.fadingIn = true;
+          }
+          if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+            this.reset();
+            this.y = canvas.height + 5;
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(235, 195, 115, ${this.alpha})`;
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = 'rgba(212, 175, 55, 0.45)';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < count; i++) {
+        particles.push(new DustMote());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // --- 3. Camera Parallax Drift ---
+    const cameraBg = document.getElementById('camera-parallax');
+    window.addEventListener('mousemove', (e) => {
+      const xOffset = (e.clientX / window.innerWidth - 0.5) * 14;
+      const yOffset = (e.clientY / window.innerHeight - 0.5) * 10;
+      cameraBg.style.transform = `scale(1.03) translate(${xOffset * -1}px, ${yOffset * -1}px)`;
+    });
+
+    // --- 4. Subtitle Typewriter Effect with Blinking Cursor ---
+    const typewriterLines = [
+      { id: 'typewriter-line-1', text: '"Every secret has a story..."', delayBefore: 800, speed: 42 },
+      { id: 'typewriter-line-2', text: '"Every story has someone behind it..."', delayBefore: 700, speed: 38 }
+    ];
+
+    function startCinematicIntro() {
+      const heroHeader = document.getElementById('hero-header-box');
+      
+      // Reveal Title smoothly
+      setTimeout(() => {
+        heroHeader.classList.remove('opacity-0', 'translate-y-4');
+        heroHeader.classList.add('opacity-100', 'translate-y-0');
+      }, 500);
+
+      // Run Typewriter
+      function runTypewriter(index) {
+        if (index >= typewriterLines.length) return;
+        const current = typewriterLines[index];
+        const el = document.getElementById(current.id);
+        el.innerHTML = '';
+        let charIdx = 0;
+
+        setTimeout(() => {
+          function nextChar() {
+            if (charIdx < current.text.length) {
+              el.innerHTML = current.text.substring(0, charIdx + 1) + '<span class="blinking-cursor"></span>';
+              charIdx++;
+              audio.playTypewriterClick();
+              const variance = (Math.random() * 16 - 8);
+              setTimeout(nextChar, Math.max(20, current.speed + variance));
+            } else {
+              if (index === typewriterLines.length - 1) {
+                el.innerHTML = current.text + '<span class="blinking-cursor"></span>';
+              } else {
+                el.innerHTML = current.text;
+                runTypewriter(index + 1);
+              }
+            }
+          }
+          nextChar();
+        }, current.delayBefore);
+      }
+
+      runTypewriter(0);
+    }
+
+    window.addEventListener('DOMContentLoaded', startCinematicIntro);
+
+    // --- 5. Seamless 2.5-3s Cinematic Letter Transition ---
+    const ctaButton = document.getElementById('cta-open-file');
+    const envelopeContainer = document.getElementById('envelope-container');
+    const curtain = document.getElementById('fullscreen-parchment-curtain');
+    const parchmentContent = document.getElementById('parchment-content');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const replayBtn = document.getElementById('replay-btn');
+
+    let transitionActive = false;
+
+    function openSecretFile() {
+      if (transitionActive) return;
+      transitionActive = true;
+
+      // 1. Lock out button immediately
+      ctaButton.disabled = true;
+      ctaButton.classList.add('pointer-events-none');
+      btnText.textContent = 'UNSEALING DOSSIER...';
+      btnIcon.innerHTML = '✓';
+
+      // 2. Break wax seal with audio crack
+      audio.playWaxCrack();
+      envelopeContainer.classList.add('unsealing-active');
+
+      // 3. Audio swoosh for flap & letter sliding out
+      setTimeout(() => {
+        audio.playPaperSwoosh();
+      }, 350);
+
+      // 4. Letter expands until it fills the entire screen (Parchment Takeover)
+      setTimeout(() => {
+        curtain.classList.add('expanded');
+      }, 1000);
+
+      // 5. Fade in revealed parchment content ("Hiiii Rohithaaaa!!")
+      setTimeout(() => {
+        parchmentContent.classList.remove('opacity-0');
+        parchmentContent.classList.add('opacity-100');
+      }, 2100);
+    }
+
+    ctaButton.addEventListener('click', openSecretFile);
+    envelopeContainer.addEventListener('click', openSecretFile);
+
+    // Replay Intro control for testing sequence
+    replayBtn.addEventListener('click', () => {
+      parchmentContent.classList.remove('opacity-100');
+      parchmentContent.classList.add('opacity-0');
+      curtain.classList.remove('expanded');
+
+      setTimeout(() => {
+        envelopeContainer.classList.remove('unsealing-active');
+        ctaButton.disabled = false;
+        ctaButton.classList.remove('pointer-events-none');
+        btnText.textContent = 'OPEN THE SECRET FILE';
+        btnIcon.innerHTML = '✦';
+        transitionActive = false;
+      }, 700);
+    });
+  </script>
+</body></html>

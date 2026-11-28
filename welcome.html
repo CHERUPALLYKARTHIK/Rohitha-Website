@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project 29: Detective Rohitha</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&amp;family=Special+Elite&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #120c09;
+      color: #ede0d9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+  }
+
+  /* Walnut Desk Surface */
+  .walnut-desk {
+    background-color: #18110c;
+    background-image: 
+      radial-gradient(ellipse at 50% 30%, rgba(220, 160, 90, 0.14) 0%, rgba(20, 14, 10, 0.95) 75%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px);
+  }
+
+  /* Authentic Bright Warm Manila Parchment with High Contrast */
+  .parchment-sheet {
+    background-color: #F5EBD6 !important;
+    background-image: 
+      radial-gradient(circle at 50% 40%, #FFFDF7 0%, #F5EBD6 70%, #E9DAC0 100%),
+      radial-gradient(rgba(100, 70, 40, 0.04) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 16px 16px !important;
+    box-shadow: 
+      0 4px 10px rgba(0, 0, 0, 0.5),
+      0 20px 45px rgba(0, 0, 0, 0.75),
+      0 40px 90px rgba(0, 0, 0, 0.9),
+      inset 0 0 30px rgba(180, 140, 90, 0.25) !important;
+    border-radius: 4px;
+    border: 1px solid rgba(180, 145, 95, 0.4);
+  }
+
+  /* Strict Ink Color Enforcement: NO dark overlays, NO low-contrast washed text */
+  .parchment-text {
+    color: #2B2420 !important;
+  }
+  .parchment-text-subtle {
+    color: #4A3E37 !important;
+  }
+  .parchment-accent {
+    color: #C84B31 !important;
+  }
+
+  /* Realistic 3D Wax Seal */
+  .wax-seal {
+    background: radial-gradient(circle at 35% 30%, #e0583b 0%, #C84B31 50%, #821c08 90%, #520f03 100%);
+    box-shadow: 
+      0 4px 10px rgba(0, 0, 0, 0.6),
+      0 1px 3px rgba(0, 0, 0, 0.5),
+      inset 0 2px 3px rgba(255, 210, 190, 0.5),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Metallic Accents */
+  .pen-gold {
+    background: linear-gradient(135deg, #dfc384 0%, #C5A059 40%, #8e7133 70%, #edd39a 100%);
+  }
+  .pen-body {
+    background: linear-gradient(90deg, #111 0%, #292420 35%, #423d38 60%, #171514 100%);
+  }
+
+  /* Creases */
+  .crease-h {
+    background: linear-gradient(180deg, rgba(70,50,35,0.08) 0%, rgba(255,255,255,0.45) 50%, rgba(70,50,35,0.12) 100%);
+  }
+
+  /* Typewriter Character Span Animation */
+  .tw-char {
+    display: inline;
+  }
+  .tw-char.hidden-char {
+    visibility: hidden;
+  }
+
+  /* Flip Card Geometry */
+  .flip-card-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+  .flip-card-inner.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-face-back {
+    transform: rotateY(180deg);
+  }
+
+  /* Correct conflicting Tailwind absolute/relative positioning on the back of the letter. */
+  #faceBack { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+  /* Ensure only the facing side is actionable. */
+  .flip-card-inner:not(.flipped) #faceBack { pointer-events: none; }
+  .flip-card-inner.flipped #faceFront { pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .flip-card-inner { transition-duration: 0.01ms; }
+    .crime-line { animation: none; }
+  }
+  #page-entry-veil {
+    position: fixed; inset: 0; z-index: 999; background: #F5EBD6;
+    pointer-events: none; transition: opacity .65s ease;
+  }
+  #page-entry-veil.fade-away { opacity: 0; }
+  /* Red String Teaser Lines */
+  .crime-line {
+    stroke-dasharray: 8;
+    animation: dash 30s linear infinite;
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: 1000;
+    }
+  }
+
+
+  /* Page 2 cleanup + centered CTA */
+  #actionStep1 { width: 100%; display: flex; justify-content: center; }
+  #btnTellMeMore { min-width: min(100%, 340px); }
+
+  /* Back-side rules reveal */
+  @keyframes rulesTitlePop {
+    0% { opacity: 0; transform: translateY(10px) scale(.96); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1.015); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes ruleRise {
+    0% { opacity: 0; transform: translateY(16px) rotate(-.35deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+  @keyframes signoffBloom {
+    0% { opacity: 0; transform: scale(.96); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes paperFleckFall {
+    0% { opacity: 0; transform: translate3d(0,-18px,0) rotate(0deg); }
+    12% { opacity: .9; }
+    100% { opacity: 0; transform: translate3d(var(--drift), 420px, 0) rotate(var(--spin)); }
+  }
+  .rules-title-animate { opacity: 0; }
+  .flip-card-inner.flipped .rules-title-animate { animation: rulesTitlePop .55s cubic-bezier(.2,.8,.2,1) .18s forwards; }
+  .flip-card-inner.flipped #faceBack .rule-box { opacity: 0; animation: ruleRise .52s ease-out forwards; }
+  .flip-card-inner.flipped #faceBack .rule-box:nth-child(1) { animation-delay: .34s; }
+  .flip-card-inner.flipped #faceBack .rule-box:nth-child(2) { animation-delay: .46s; }
+  .flip-card-inner.flipped #faceBack .rule-box:nth-child(3) { animation-delay: .58s; }
+  .flip-card-inner.flipped #faceBack .rule-box:nth-child(4) { animation-delay: .70s; }
+  .flip-card-inner.flipped #faceBack .rule-box:nth-child(5) { animation-delay: .82s; }
+  .rules-signoff { opacity: 0; }
+  .flip-card-inner.flipped #faceBack .rules-signoff { animation: signoffBloom .6s ease .98s forwards; }
+  .paper-fleck {
+    position: absolute;
+    top: 4px;
+    width: 8px;
+    height: 12px;
+    border-radius: 1px;
+    pointer-events: none;
+    z-index: 8;
+    opacity: 0;
+    animation: paperFleckFall var(--duration) ease-in forwards;
+    box-shadow: 0 1px 2px rgba(43,36,32,.2);
+  }
+  #rulesEffects { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:7; }
+  #faceBack > *:not(#rulesEffects) { position: relative; z-index: 10; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-card-inner.flipped .rules-title-animate,
+    .flip-card-inner.flipped #faceBack .rule-box,
+    .flip-card-inner.flipped #faceBack .rules-signoff { opacity: 1; animation: none; }
+    .paper-fleck { display: none; }
+  }
+
+</style>
+</head>
+<body class="walnut-desk font-['Courier_Prime',monospace] min-h-screen relative flex flex-col justify-between selection:bg-[#C84B31]/30 selection:text-[#2B2420]">
+<!-- Continues the full-cream parchment reveal from Page 1 -->
+<div id="page-entry-veil" aria-hidden="true"></div>
+<!-- Warm Overhead Desk Light Spotlight Cone -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full bg-[radial-gradient(circle,rgba(255,215,140,0.22)_0%,rgba(197,160,89,0.1)_45%,rgba(24,17,12,0)_75%)] blur-3xl"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(10,7,5,0.88)_100%)]"></div>
+<canvas class="absolute inset-0 w-full h-full opacity-40" id="dustCanvas"></canvas>
+</div>
+<!-- Top Floating Controls: Sound & Skip Typing -->
+<header class="relative z-40 w-full px-5 py-5 sm:px-8 flex items-center justify-between pointer-events-none">
+<button class="pointer-events-auto group flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1e1510]/90 hover:bg-[#2c2018] border border-[#C5A059]/40 hover:border-[#C5A059] text-[#C5A059] transition-all duration-300 shadow-lg cursor-pointer" id="audioToggleBtn" type="button">
+<span class="material-symbols-outlined text-[17px]" id="audioIcon">volume_up</span>
+<span class="font-['Special_Elite',monospace] text-xs uppercase tracking-wider text-[#e6d8c3]" id="audioLabel">SOUND: ON</span>
+</button>
+<button class="pointer-events-auto group flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1e1510]/90 hover:bg-[#2c2018] border border-[#C5A059]/40 hover:border-[#C5A059] text-[#C5A059] transition-all duration-300 shadow-lg cursor-pointer" id="skipTypingBtn" type="button">
+<span class="font-['Special_Elite',monospace] text-xs uppercase tracking-wider text-[#e6d8c3]">SKIP TYPING</span>
+<span class="material-symbols-outlined text-[16px] text-[#C5A059] group-hover:translate-x-0.5 transition-transform">fast_forward</span>
+</button>
+</header>
+<!-- Main Perspective Desk Stage -->
+<main class="relative z-10 w-full flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
+<div class="relative w-full max-w-3xl [perspective:1400px]">
+<!-- Left Desk Prop: Fountain Pen -->
+<div class="hidden lg:flex flex-col items-center absolute -left-20 xl:-left-24 top-20 pointer-events-none opacity-90 rotate-[-15deg] z-10 select-none">
+<div class="w-3.5 h-80 rounded-full pen-body shadow-[0_12px_24px_rgba(0,0,0,0.8)] flex flex-col justify-between p-[1px] border-t border-[#dfc384]/50">
+<div class="w-full h-16 pen-gold rounded-t-full relative shadow-sm">
+<div class="absolute -right-1 top-3 w-1 h-14 bg-[#dfc384] rounded-r-sm shadow-md"></div>
+</div>
+<div class="w-full h-3 pen-gold my-auto shadow-inner"></div>
+<div class="w-2.5 mx-auto h-9 pen-gold rounded-b-[2px] shadow-sm flex items-end justify-center pb-0.5">
+<div class="w-0.5 h-4 bg-[#231a10]"></div>
+</div>
+</div>
+<span class="font-['Special_Elite',monospace] text-[9px] uppercase tracking-widest text-[#C5A059]/60 mt-3 rotate-90">Rohitha • 1947</span>
+</div>
+<!-- Right Desk Prop: Brass Wax Seal Stamp Handle -->
+<div class="hidden xl:flex flex-col items-center absolute -right-20 top-16 pointer-events-none opacity-90 rotate-[16deg] z-10 select-none">
+<div class="w-12 h-12 rounded-full pen-gold shadow-[0_10px_20px_rgba(0,0,0,0.7)] flex items-center justify-center border border-[#8e7133]">
+<span class="font-['Cinzel',serif] text-xs font-bold text-[#3e2e15] tracking-tight">R29</span>
+</div>
+<div class="w-5 h-24 rounded-t-full bg-gradient-to-r from-[#21160e] via-[#463020] to-[#1c120a] shadow-lg -mt-1 border-t border-[#C5A059]/40"></div>
+</div>
+<!-- 3D FLIPPABLE LETTER DOSSIER -->
+<div class="flip-card-inner relative w-full" id="letterCard">
+<!-- ================= FRONT FACE: STAGE 1 WELCOME LETTER ================= -->
+<article class="flip-face parchment-sheet w-full p-6 sm:p-10 md:p-12 relative z-20 text-[#2B2420]" id="faceFront">
+<!-- Crease marks -->
+<div class="crease-h absolute inset-x-0 top-[32%] h-px pointer-events-none"></div>
+<div class="crease-h absolute inset-x-0 top-[65%] h-px pointer-events-none"></div>
+<!-- Semantic Complete Pre-rendered Content (Never empty or invisible!) -->
+<div class="min-h-[290px] flex flex-col justify-start" id="welcome-letter">
+<!-- Sentence 1 (Heading) -->
+<div class="mb-5">
+<h1 class="font-['Playfair_Display',serif] text-3xl sm:text-4xl md:text-5xl font-bold italic tracking-tight parchment-accent leading-tight" id="s1">
+                Hiiii Rohithaaaa!!
+              </h1>
+</div>
+<!-- Body Lines (Full text pre-rendered with deep espresso ink color) -->
+<div class="space-y-3.5 font-['Special_Elite',monospace] text-base sm:text-lg md:text-xl leading-relaxed">
+<p class="parchment-text font-medium" id="s2">
+                Welcome to a little game we made just for youuu!
+              </p>
+<p class="parchment-text-subtle" id="s3">
+                Some people have left secret messages for you...
+              </p>
+<div class="py-0.5">
+<p class="parchment-accent font-bold tracking-wide text-lg sm:text-xl" id="s4">
+                  But there's a tiny twist!
+                </p>
+</div>
+<p class="parchment-text italic" id="s5">
+                We're not telling you who wrote them. <span class="parchment-accent font-bold not-italic">Hehehe!</span>
+</p>
+<p class="parchment-text font-bold tracking-wide" id="s6">
+                You have to figure that out yourself, Detective Rohitha!
+              </p>
+</div>
+</div>
+<!-- Centered Stage 1 CTA -->
+<div class="mt-8 pt-5 border-t border-[#2B2420]/20 flex justify-center">
+<div class="transition-all duration-300 opacity-100" id="actionStep1">
+<button class="w-full sm:w-auto group relative px-8 py-3.5 bg-[#C84B31] hover:bg-[#b03a22] text-[#FFFDF9] border border-[#C5A059] rounded-sm shadow-[0_6px_20px_rgba(200,75,49,0.4),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_26px_rgba(200,75,49,0.55)] transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer" id="btnTellMeMore" type="button">
+<span class="font-['Cinzel',serif] text-xs sm:text-sm tracking-[0.15em] font-bold uppercase text-white drop-shadow-sm">
+                  OKAAYY, TELL ME MORE!
+                </span>
+<span class="material-symbols-outlined text-[19px] text-[#FFD78A] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- ================= BACK FACE: STAGE 2 GAME RULES DOSSIER ================= -->
+<article class="flip-face flip-face-back parchment-sheet absolute inset-0 w-full h-full p-6 sm:p-10 md:p-12 relative z-20 text-[#2B2420] flex flex-col justify-between overflow-y-auto" id="faceBack">
+<div id="rulesEffects" aria-hidden="true"></div>
+<div>
+<!-- Rules Dossier Header -->
+<div class="flex items-center justify-between border-b border-[#2B2420]/20 pb-3 mb-5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#C84B31]"></span>
+<span class="font-['Cinzel',serif] text-xs sm:text-sm tracking-[0.2em] font-bold parchment-text uppercase">
+                  Investigation Directives
+                </span>
+</div>
+<button class="group flex items-center gap-1.5 font-['Special_Elite',monospace] text-xs parchment-text-subtle hover:text-[#C84B31] transition-colors cursor-pointer py-1 px-2 rounded hover:bg-[#2B2420]/5" id="btnFlipBack" type="button">
+<span class="material-symbols-outlined text-[15px] group-hover:-translate-x-0.5 transition-transform">turn_left</span>
+<span>Review Letter</span>
+</button>
+</div>
+<!-- Typed Vintage Heading -->
+<div class="mb-5 rules-title-animate">
+<h2 class="font-['Special_Elite',monospace] text-xl sm:text-2xl md:text-3xl parchment-text font-bold tracking-tight">
+                Okayyy Rohitha, listen carefully!
+              </h2>
+<div class="w-16 h-0.5 bg-[#C84B31] mt-1.5"></div>
+</div>
+<!-- 5 Investigation Directives / Rules (Numbered, crisp, visible) -->
+<div class="space-y-3.5 my-4">
+<!-- Rule 1 -->
+<div class="rule-box pb-2.5 border-b border-[#2B2420]/15 flex items-start gap-3.5">
+<span class="font-['Cinzel',serif] font-bold text-xs sm:text-sm parchment-accent tracking-wider pt-0.5 shrink-0">
+                  [ RULE 1 ]
+                </span>
+<p class="font-['Special_Elite',monospace] parchment-text text-sm sm:text-base leading-snug">
+                  You'll find mysterious notes pinned to a detective board.
+                </p>
+</div>
+<!-- Rule 2 -->
+<div class="rule-box pb-2.5 border-b border-[#2B2420]/15 flex items-start gap-3.5">
+<span class="font-['Cinzel',serif] font-bold text-xs sm:text-sm parchment-accent tracking-wider pt-0.5 shrink-0">
+                  [ RULE 2 ]
+                </span>
+<p class="font-['Special_Elite',monospace] parchment-text text-sm sm:text-base leading-snug">
+                  Each note contains a sweet message, a favorite memory, and a clue from one of your friends.
+                </p>
+</div>
+<!-- Rule 3 -->
+<div class="rule-box pb-2.5 border-b border-[#2B2420]/15 flex items-start gap-3.5">
+<span class="font-['Cinzel',serif] font-bold text-xs sm:text-sm parchment-accent tracking-wider pt-0.5 shrink-0">
+                  [ RULE 3 ]
+                </span>
+<p class="font-['Special_Elite',monospace] parchment-text text-sm sm:text-base leading-snug font-bold">
+                  Your mission is to guess who wrote each note.
+                </p>
+</div>
+<!-- Rule 4 -->
+<div class="rule-box pb-2.5 border-b border-[#2B2420]/15 flex items-start gap-3.5">
+<span class="font-['Cinzel',serif] font-bold text-xs sm:text-sm parchment-accent tracking-wider pt-0.5 shrink-0">
+                  [ RULE 4 ]
+                </span>
+<p class="font-['Special_Elite',monospace] parchment-text text-sm sm:text-base leading-snug">
+                  Whether your guess is right or wrong, you'll unlock that friend's special birthday video!
+                </p>
+</div>
+<!-- Rule 5 -->
+<div class="rule-box pb-2.5 border-b border-[#2B2420]/15 flex items-start gap-3.5">
+<span class="font-['Cinzel',serif] font-bold text-xs sm:text-sm parchment-accent tracking-wider pt-0.5 shrink-0">
+                  [ RULE 5 ]
+                </span>
+<p class="font-['Special_Elite',monospace] parchment-text text-sm sm:text-base leading-snug">
+                  Reveal all the messages to unlock one final surprise!
+                </p>
+</div>
+</div>
+<!-- Emotional Sign-off Quote -->
+<div class="py-3 text-center rules-signoff">
+<p class="font-['Playfair_Display',serif] text-lg sm:text-xl md:text-2xl parchment-accent italic font-semibold">
+                “If you understand it, let's begin the game, my darlinggg!”
+              </p>
+</div>
+</div>
+<!-- Bottom Footer & Prominent LET'S GOOOO! CTA -->
+<div class="pt-4 border-t border-[#2B2420]/20 flex justify-center mt-2 rules-signoff">
+<button class="w-full sm:w-auto relative group px-8 py-3.5 bg-[#C84B31] hover:bg-[#b03a22] text-[#FFFDF9] border border-[#C5A059] rounded-sm shadow-[0_8px_24px_rgba(200,75,49,0.45),0_2px_4px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(200,75,49,0.6)] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 cursor-pointer" id="btnLetsGo" type="button">
+<span class="font-['Cinzel',serif] text-sm sm:text-base font-bold tracking-[0.2em] uppercase text-white drop-shadow-sm">
+                LET'S GOOOO!
+              </span>
+<span class="material-symbols-outlined text-[20px] text-[#FFD78A] group-hover:translate-x-1 transition-transform">
+                arrow_forward
+              </span>
+</button>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- Red String Mystery Transition Overlay (Cinematic tease into the Corkboard) -->
+<div class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-1000 flex items-center justify-center overflow-hidden bg-[#0e0906]/95" id="crimeSceneTransition">
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<line class="crime-line" stroke="#C84B31" stroke-width="3" x1="5%" x2="95%" y1="15%" y2="85%"></line>
+<line class="crime-line" stroke="#C84B31" stroke-width="3" x1="95%" x2="5%" y1="18%" y2="80%"></line>
+<line class="crime-line" stroke="#C84B31" stroke-opacity="0.7" stroke-width="2" x1="50%" x2="50%" y1="0%" y2="100%"></line>
+<circle cx="50%" cy="50%" fill="none" r="60" stroke="#C5A059" stroke-dasharray="6,6" stroke-width="2"></circle>
+</svg>
+<div class="relative z-10 text-center px-6">
+<div class="w-12 h-12 rounded-full bg-[#C84B31] border-2 border-[#ffdad3] shadow-2xl mx-auto mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">pin_drop</span>
+</div>
+<p class="font-['Cinzel',serif] text-base tracking-[0.3em] font-bold text-[#C5A059] uppercase mb-1">Board Pinned</p>
+<h3 class="font-['Playfair_Display',serif] text-2xl sm:text-3xl text-[#F5EBD6] font-semibold italic">Arriving at Detective Rohitha's Corkboard...</h3>
+</div>
+</div>
+<!-- Typewriter & Interactive Engine -->
+<script>
+    (function() {
+      // Audio Synthesizer
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Sound is ON by default; browser autoplay policies may wait for the first interaction.
+      function unlockWelcomeAudio() {
+        if (!soundEnabled) return;
+        getAudioContext();
+        document.removeEventListener('pointerdown', unlockWelcomeAudio, true);
+        document.removeEventListener('keydown', unlockWelcomeAudio, true);
+      }
+      document.addEventListener('pointerdown', unlockWelcomeAudio, true);
+      document.addEventListener('keydown', unlockWelcomeAudio, true);
+      setTimeout(() => { if (soundEnabled) getAudioContext(); }, 0);
+
+      function playKeyClick() {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const freq = 650 + Math.random() * 700;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.02, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.035);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.04);
+        } catch(e) {}
+      }
+
+      function playPaperFlip() {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const bufferSize = ctx.sampleRate * 0.2;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1200, ctx.currentTime);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start();
+        } catch(e) {}
+      }
+
+      // Background Ambient Floating Dust
+      const canvas = document.getElementById('dustCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let motes = [];
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+
+        for (let i = 0; i < 35; i++) {
+          motes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5 + 0.5,
+            vx: (Math.random() - 0.5) * 0.2,
+            vy: -Math.random() * 0.3 - 0.08,
+            a: Math.random() * 0.4 + 0.1
+          });
+        }
+
+        function renderDust() {
+          ctx.clearRect(0, 0, w, h);
+          motes.forEach(m => {
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.y < 0) m.y = h;
+            if (m.x < 0) m.x = w;
+            if (m.x > w) m.x = 0;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(235, 205, 140, ${m.a})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(renderDust);
+        }
+        renderDust();
+      }
+
+      // Sound Toggle Button
+      const audioBtn = document.getElementById('audioToggleBtn');
+      const audioIcon = document.getElementById('audioIcon');
+      const audioLabel = document.getElementById('audioLabel');
+      if (audioBtn) {
+        audioBtn.classList.add('border-[#C5A059]', 'text-white');
+        audioBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          if (soundEnabled) {
+            getAudioContext();
+            audioIcon.textContent = 'volume_up';
+            audioLabel.textContent = 'SOUND: ON';
+            audioBtn.classList.add('border-[#C5A059]', 'text-white');
+            playKeyClick();
+          } else {
+            audioIcon.textContent = 'volume_off';
+            audioLabel.textContent = 'SOUND: OFF';
+            audioBtn.classList.remove('border-[#C5A059]', 'text-white');
+          }
+        });
+      }
+
+      // Robust Typewriter: Wraps existing semantic nodes in character spans
+      // Does NOT clear text, so fallback text is always preserved in DOM.
+      const sentenceIds = ['s1', 's2', 's3', 's4', 's5', 's6'];
+      let typingAborted = false;
+      let charSpans = [];
+
+      function setupTypewriterSpans() {
+        sentenceIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          
+          // Helper to split text nodes while preserving tags like <span>Hehehe!</span>
+          function processNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              // Collapse HTML indentation whitespace so typing does not appear frozen.
+              const text = node.textContent.replace(/\s+/g, ' ');
+              const frag = document.createDocumentFragment();
+              for (let i = 0; i < text.length; i++) {
+                const s = document.createElement('span');
+                s.textContent = text[i];
+                s.className = 'tw-char hidden-char';
+                frag.appendChild(s);
+                charSpans.push(s);
+              }
+              node.parentNode.replaceChild(frag, node);
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              const children = Array.from(node.childNodes);
+              children.forEach(processNode);
+            }
+          }
+
+          const childNodes = Array.from(el.childNodes);
+          childNodes.forEach(processNode);
+        });
+      }
+
+      async function runTypewriter() {
+        for (let i = 0; i < charSpans.length; i++) {
+          if (typingAborted) break;
+          charSpans[i].classList.remove('hidden-char');
+          if (i % 2 === 0) playKeyClick();
+          await new Promise(r => setTimeout(r, 26 + (Math.random() * 15)));
+        }
+        completeTyping();
+      }
+
+      function completeTyping() {
+        typingAborted = true;
+        charSpans.forEach(s => s.classList.remove('hidden-char'));
+      }
+
+      // Run typewriter, or show complete text for reduced motion / errors.
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          completeTyping();
+        } else {
+          setupTypewriterSpans();
+          runTypewriter();
+          setTimeout(completeTyping, 18000); // safeguard against stalled typing
+        }
+      } catch (err) {
+        console.error('Typewriter fallback activated', err);
+        completeTyping();
+      }
+      // Reveal the paper as a continuation of the landing page parchment.
+      window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('page-entry-veil')?.classList.add('fade-away'), 180);
+      });
+
+      // Skip Typing Button
+      const skipBtn = document.getElementById('skipTypingBtn');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', () => {
+          completeTyping();
+          playKeyClick();
+        });
+      }
+
+      // Decorative falling paper flecks on the rules side
+      function launchRulesEffects() {
+        const layer = document.getElementById('rulesEffects');
+        if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        layer.innerHTML = '';
+        const colors = ['#C84B31', '#C5A059', '#E8D9BD', '#8F5A3A'];
+        for (let i = 0; i < 22; i++) {
+          const fleck = document.createElement('span');
+          fleck.className = 'paper-fleck';
+          fleck.style.left = `${4 + Math.random() * 92}%`;
+          fleck.style.background = colors[i % colors.length];
+          fleck.style.setProperty('--drift', `${-38 + Math.random() * 76}px`);
+          fleck.style.setProperty('--spin', `${-220 + Math.random() * 440}deg`);
+          fleck.style.setProperty('--duration', `${1.7 + Math.random() * 1.5}s`);
+          fleck.style.animationDelay = `${Math.random() * .55}s`;
+          fleck.style.width = `${5 + Math.random() * 5}px`;
+          fleck.style.height = `${7 + Math.random() * 8}px`;
+          layer.appendChild(fleck);
+        }
+        window.setTimeout(() => { if (layer) layer.innerHTML = ''; }, 3600);
+      }
+
+      // 3D Card Flip to Rules Dossier
+      const letterCard = document.getElementById('letterCard');
+      const btnTellMeMore = document.getElementById('btnTellMeMore');
+      const btnFlipBack = document.getElementById('btnFlipBack');
+
+      if (btnTellMeMore && letterCard) {
+        btnTellMeMore.addEventListener('click', () => {
+          completeTyping();
+          playPaperFlip();
+          letterCard.classList.add('flipped');
+          launchRulesEffects();
+        });
+      }
+
+      if (btnFlipBack && letterCard) {
+        btnFlipBack.addEventListener('click', () => {
+          playPaperFlip();
+          letterCard.classList.remove('flipped');
+        });
+      }
+
+      // LET'S GOOOO! CTA & Exit Transition
+      const btnLetsGo = document.getElementById('btnLetsGo');
+      const transitionScene = document.getElementById('crimeSceneTransition');
+
+      if (btnLetsGo && transitionScene && letterCard) {
+        btnLetsGo.addEventListener('click', () => {
+          playPaperFlip();
+          // 3D fold & lift animation
+          letterCard.style.transition = 'transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease';
+          letterCard.style.transform = 'rotateY(180deg) scale(0.8) translateY(-40px)';
+          letterCard.style.opacity = '0.2';
+
+          // Darken and display red strings transition
+          setTimeout(() => {
+            transitionScene.classList.remove('pointer-events-none', 'opacity-0');
+            transitionScene.classList.add('opacity-100');
+          }, 350);
+          // Page 3 is a clearly marked preview until the actual mystery board is built.
+          setTimeout(() => window.location.assign('game.html'), 1400);
+        });
+      }
+
+    })();
+  </script>
+</body></html>

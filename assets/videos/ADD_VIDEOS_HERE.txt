@@ -1,0 +1,1 @@
+Place your friends' birthday videos here. Set each friend's video field in game.html, e.g. video: 'assets/videos/friend-01.mp4'.

@@ -1,0 +1,1161 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#cfc6b2", "tertiary-fixed-dim": "#e9c176", "surface": "#18120f", "inverse-primary": "#645e4e", "surface-variant": "#3b332f", "primary": "#ffffff", "on-secondary-fixed": "#3e0500", "on-error": "#690005", "secondary": "#ffb4a4", "on-background": "#ede0d9", "error-container": "#93000a", "primary-fixed": "#ebe2cd", "on-secondary-container": "#ff9a84", "on-primary": "#353022", "outline-variant": "#4a463e", "on-surface-variant": "#ccc6bb", "inverse-on-surface": "#362f2b", "on-primary-fixed": "#1f1b0f", "on-tertiary-fixed": "#261900", "background": "#18120f", "on-primary-fixed-variant": "#4c4637", "inverse-surface": "#ede0d9", "on-tertiary-container": "#7e5f1f", "tertiary": "#ffffff", "on-tertiary": "#412d00", "surface-container-highest": "#3b332f", "tertiary-container": "#ffdea5", "surface-tint": "#cfc6b2", "error": "#ffb4ab", "surface-bright": "#3f3833", "surface-container-lowest": "#130d0a", "secondary-fixed": "#ffdad3", "secondary-container": "#891e07", "on-error-container": "#ffdad6", "outline": "#959086", "primary-container": "#ebe2cd", "surface-container-high": "#302824", "on-secondary-fixed-variant": "#891e07", "surface-container-low": "#211a16", "secondary-fixed-dim": "#ffb4a4", "on-surface": "#ede0d9", "on-tertiary-fixed-variant": "#5d4201", "on-secondary": "#640d00", "on-primary-container": "#6a6453", "surface-dim": "#18120f", "tertiary-fixed": "#ffdea5", "surface-container": "#251e1a" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "2.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-xl": "2.5rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter-mobile": "0.75rem", "margin-mobile": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "label-lg": ["Courier Prime"], "body-sm": ["Courier Prime"], "headline-lg-mobile": ["Playfair Display"], "body-lg": ["Courier Prime"], "body-md": ["Courier Prime"], "headline-md": ["Playfair Display"], "headline-lg": ["Playfair Display"], "label-sm": ["Courier Prime"], "headline-xl-mobile": ["Playfair Display"], "headline-sm": ["Playfair Display"], "headline-xl": ["Playfair Display"], "label-md": ["Courier Prime"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.08em", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.12em", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }], "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }] } } } };</script>
+<style id="success-pop-animation">
+  @keyframes successCardPop {
+    0% { opacity: 0; transform: scale(.72) translateY(18px); }
+    55% { opacity: 1; transform: scale(1.055) translateY(-3px); }
+    78% { transform: scale(.985) translateY(1px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes successBadgePop {
+    0% { opacity: 0; transform: scale(.18) rotate(-12deg); }
+    65% { opacity: 1; transform: scale(1.18) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes successTitlePop {
+    0% { opacity: 0; transform: translateY(12px) scale(.9); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1.025); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes successButtonPop {
+    0% { opacity: 0; transform: translateY(12px) scale(.82); }
+    65% { opacity: 1; transform: translateY(-2px) scale(1.06); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes confettiBurst {
+    0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.3); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+  }
+  #guess-result-card.success-pop {
+    position: relative;
+    animation: successCardPop .58s cubic-bezier(.18,.89,.32,1.28) both;
+  }
+  #guess-result-card.success-pop #result-badge {
+    animation: successBadgePop .55s .05s cubic-bezier(.18,.89,.32,1.28) both;
+  }
+  #guess-result-card.success-pop #result-headline {
+    animation: successTitlePop .48s .13s cubic-bezier(.18,.89,.32,1.2) both;
+  }
+  #guess-result-card.success-pop #result-subtext {
+    animation: successTitlePop .42s .22s ease-out both;
+  }
+  #guess-result-card.success-pop button {
+    animation: successButtonPop .48s .32s cubic-bezier(.18,.89,.32,1.25) both;
+  }
+  .success-confetti {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 20;
+    animation: confettiBurst .9s cubic-bezier(.15,.8,.25,1) forwards;
+  }
+
+  @keyframes wrongCardJolt {
+    0% { opacity: 0; transform: scale(.76) translateY(16px) rotate(0deg); }
+    34% { opacity: 1; transform: scale(1.035) translateY(-2px) rotate(-1.2deg); }
+    46% { transform: scale(1.015) translateX(-10px) rotate(-1deg); }
+    58% { transform: scale(1.015) translateX(9px) rotate(.9deg); }
+    70% { transform: scale(1.005) translateX(-5px) rotate(-.45deg); }
+    82% { transform: scale(1) translateX(3px) rotate(.25deg); }
+    100% { opacity: 1; transform: scale(1) translateY(0) translateX(0) rotate(0deg); }
+  }
+  @keyframes wrongBadgeSlam {
+    0% { opacity: 0; transform: scale(2.1) rotate(12deg); filter: blur(2px); }
+    54% { opacity: 1; transform: scale(.9) rotate(-6deg); filter: blur(0); }
+    76% { transform: scale(1.1) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+  }
+  @keyframes wrongTitleBounce {
+    0% { opacity: 0; transform: translateY(15px) scale(.88); }
+    62% { opacity: 1; transform: translateY(-3px) scale(1.035); }
+    82% { transform: translateY(1px) scale(.99); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wrongButtonPop {
+    0% { opacity: 0; transform: translateY(14px) scale(.8); }
+    68% { opacity: 1; transform: translateY(-2px) scale(1.055); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wrongShockwave {
+    0% { opacity: .65; transform: translate(-50%, -50%) scale(.25); }
+    75% { opacity: .18; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.45); }
+  }
+  @keyframes wrongBurstFly {
+    0% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.4); }
+    16% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1); }
+  }
+  @keyframes wrongXFlash {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(2.4) rotate(-12deg); }
+    32% { opacity: .18; transform: translate(-50%, -50%) scale(.88) rotate(4deg); }
+    68% { opacity: .1; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25) rotate(0deg); }
+  }
+  #guess-result-card.wrong-pop {
+    position: relative;
+    animation: wrongCardJolt .72s cubic-bezier(.18,.89,.32,1.18) both;
+  }
+  #guess-result-card.wrong-pop #result-badge {
+    animation: wrongBadgeSlam .55s .02s cubic-bezier(.2,.9,.3,1.25) both;
+    box-shadow: 0 7px 18px rgba(137,30,7,.24);
+  }
+  #guess-result-card.wrong-pop #result-headline {
+    animation: wrongTitleBounce .48s .18s cubic-bezier(.18,.89,.32,1.15) both;
+  }
+  #guess-result-card.wrong-pop #result-subtext {
+    animation: wrongTitleBounce .4s .28s ease-out both;
+  }
+  #guess-result-card.wrong-pop button {
+    animation: wrongButtonPop .48s .4s cubic-bezier(.18,.89,.32,1.24) both;
+  }
+  .wrong-shockwave {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 92px;
+    height: 92px;
+    border: 3px solid rgba(200,75,49,.65);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: wrongShockwave .72s ease-out forwards;
+  }
+  .wrong-x-flash {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    color: #891E07;
+    font-family: Georgia, serif;
+    font-size: 132px;
+    line-height: 1;
+    font-weight: 900;
+    pointer-events: none;
+    z-index: 0;
+    animation: wrongXFlash .8s ease-out forwards;
+  }
+  .wrong-burst {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 10px;
+    height: 3px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 20;
+    transform-origin: center;
+    animation: wrongBurstFly .72s cubic-bezier(.16,.8,.28,1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #guess-result-card.success-pop,
+    #guess-result-card.success-pop #result-badge,
+    #guess-result-card.success-pop #result-headline,
+    #guess-result-card.success-pop #result-subtext,
+    #guess-result-card.success-pop button,
+    .success-confetti,
+    #guess-result-card.wrong-pop,
+    #guess-result-card.wrong-pop #result-badge,
+    #guess-result-card.wrong-pop #result-headline,
+    #guess-result-card.wrong-pop #result-subtext,
+    #guess-result-card.wrong-pop button,
+    .wrong-shockwave, .wrong-x-flash, .wrong-burst { animation: none !important; }
+  }
+</style>
+</head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen selection:bg-secondary-container selection:text-on-secondary-container"><main class="w-full bg-surface min-h-screen"><div class="flex flex-col w-full relative min-h-screen select-none overflow-x-hidden font-body-md text-on-surface">
+<!-- Full Photographic Scene Background Container -->
+<div class="relative w-full min-h-[1050px] bg-cover bg-center flex items-center justify-center p-space-md md:p-space-xl overflow-hidden" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD-MRn1hjik0PAYfQ0zAGLWpXFAj7L_hUECaZynYprUhJHcO5xcTzdPKTmHfH0z46Ci30UdpKgjjzT7bPKimGNoYQW3iQVBTjb4wemuMY_iZ860etkErsfo7p5u1j27SI8JwLLuyuCnpycYAix413CMJu5HtQYgp1CKpB735Har1x2oPP7XfLpLFm_aoha6P8nn6OyLSsAgn_pJZ8DJ14D-JTQrg_AFbiM7lSyLU1OW_fs9c_wDcauP-Q');">
+<!-- Atmospheric Vignette & Soft Lamp Glow Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface/40 to-surface-container-lowest/80 pointer-events-none"></div>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] bg-tertiary-container/10 blur-[130px] rounded-full pointer-events-none"></div>
+<!-- FLOATING TOP HUD / INVESTIGATION TRACKER -->
+<div class="absolute top-4 right-6 z-30 flex items-center gap-2"><div class="relative px-3 py-1.5 bg-[#f5ebd6] text-[#2b2420] shadow-[0_8px_16px_rgba(0,0,0,0.5)] rounded-sm border border-[#2b2420]/20 transform rotate-1"><div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center"><div class="w-3 h-3 rounded-full bg-secondary-container shadow-[0_2px_4px_rgba(0,0,0,0.5)] flex items-center justify-center"><div class="w-1 h-1 rounded-full bg-secondary-fixed"></div></div></div><div class="flex items-center gap-2 pt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span><span class="font-label-sm text-label-sm tracking-wider font-bold" id="progress-badge">0 / 7 WISHES UNLOCKED</span></div></div><button class="p-1.5 rounded bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors backdrop-blur-md shadow-md" onclick="toggleSound()" title="Toggle sound effects (on by default)" type="button"><span class="material-symbols-outlined text-[18px]">volume_up</span></button></div>
+<style id="project29-reliability-fixes">
+/* Hide completed-note overlays until JavaScript explicitly reveals them. */
+.hidden { display: none !important; }
+/* Input and modal content remain selectable despite the board's decorative drag behavior. */
+#note-modal, #video-overlay, #final-modal { user-select: text; }
+#note-modal input, #note-modal button, #video-overlay button { user-select: auto; }
+/* Keep the board's approved positions; make letter overlays scroll safely on shorter screens. */
+#note-modal, #video-overlay, #final-modal { box-sizing: border-box; max-height: 100dvh; overflow-y: auto; }
+@media (max-width: 640px) { #note-modal > div, #final-modal > div { margin: auto 0; } }
+</style>
+<!-- TACTILE INTERACTIVE CORKBOARD OVERLAY (Pinned directly onto board) -->
+<div class="relative w-full max-w-[1240px] h-[780px] mt-16 z-20" id="corkboard-stage">
+<!-- Red Thread SVG Lines (Dynamic glow updates) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter height="140%" id="thread-glow" width="140%" x="-20%" y="-20%">
+<feDropShadow dx="0" dy="1" flood-color="#ffb4a4" flood-opacity="0.8" stdDeviation="2"></feDropShadow>
+</filter>
+</defs>
+<line class="transition-all duration-500 opacity-75" id="thread-1" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="160" x2="620" y1="140" y2="390"></line>
+<line class="transition-all duration-500 opacity-75" id="thread-2" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="390" x2="620" y1="130" y2="390"></line>
+<line class="transition-all duration-500 opacity-75" id="thread-3" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="860" x2="620" y1="130" y2="390"></line>
+<line class="transition-all duration-500 opacity-75" id="thread-4" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="1060" x2="620" y1="180" y2="390"></line>
+<line class="transition-all duration-500 opacity-75" id="thread-5" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="1080" x2="620" y1="460" y2="390"></line>
+<line class="transition-all duration-500 opacity-75" id="thread-6" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="880" x2="620" y1="620" y2="390"></line>
+<line class="transition-all duration-500 opacity-75" id="thread-7" stroke="#891e07" stroke-dasharray="4 2" stroke-width="2.5" x1="360" x2="620" y1="620" y2="390"></line>
+</svg>
+<!-- NOTE 1: Muddy Fellow -->
+<div class="absolute top-[8%] left-[4%] w-60 p-space-md bg-primary-fixed text-on-primary-fixed shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-1" onclick="openSecretNote(1)">
+<!-- Realistic Red Pushpin -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-primary-fixed-variant border-b border-outline-variant/30 pb-1 mb-2">
+<span>CASE FILE #01</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-on-primary-fixed leading-tight mb-1">Muddy Fellow ♡</p>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant line-clamp-2">I can sing your favorite song for you. 🎶</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed-variant group-hover:translate-x-1 transition-transform">drafts</span>
+</div>
+<!-- Solved Overlay Stamp -->
+<div class="hidden absolute inset-0 bg-primary-fixed/95 p-space-sm flex flex-col items-center justify-center text-center transform rotate-6 border-2 border-dashed border-secondary-container" id="stamp-1">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-on-primary-fixed font-bold" id="solved-name-1">Krishnaja</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- NOTE 2: Spontaneous Roadtrips -->
+<div class="absolute top-[5%] left-[27%] w-60 p-space-md bg-[#eadbbf] text-[#2b2420] shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform rotate-2 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-2" onclick="openSecretNote(2)">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pb-1 mb-2">
+<span>CASE FILE #02</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-[#2b2420] leading-tight mb-1">Your Vlog Partner</p>
+<p class="font-body-sm text-body-sm text-inverse-primary line-clamp-2">Your vlog and laughing partner. 😘</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-inverse-primary group-hover:translate-x-1 transition-transform">pin_drop</span>
+</div>
+<div class="hidden absolute inset-0 bg-[#eadbbf]/95 p-space-sm flex flex-col items-center justify-center text-center transform -rotate-3 border-2 border-dashed border-secondary-container" id="stamp-2">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-[#2b2420] font-bold" id="solved-name-2">Triveni</span>
+<span class="font-label-sm text-label-sm text-inverse-primary mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- NOTE 3: The Secret Recipe Disaster -->
+<div class="absolute top-[6%] right-[24%] w-60 p-space-md bg-primary-fixed text-on-primary-fixed shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform -rotate-2 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-3" onclick="openSecretNote(3)">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-primary-fixed-variant pb-1 mb-2">
+<span>CASE FILE #03</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-on-primary-fixed leading-tight mb-1">Wonderla or ISRO?</p>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant line-clamp-2">You know who I am. 🌝</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed-variant group-hover:translate-x-1 transition-transform">restaurant</span>
+</div>
+<div class="hidden absolute inset-0 bg-primary-fixed/95 p-space-sm flex flex-col items-center justify-center text-center transform rotate-2 border-2 border-dashed border-secondary-container" id="stamp-3">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-on-primary-fixed font-bold" id="solved-name-3">Pallavi</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- NOTE 4: The 5-Minute Warning -->
+<div class="absolute top-[12%] right-[5%] w-60 p-space-md bg-[#f5ebd6] text-[#2b2420] shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform rotate-4 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-4" onclick="openSecretNote(4)">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pb-1 mb-2">
+<span>CASE FILE #04</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-[#2b2420] leading-tight mb-1">The Orange Doll</p>
+<p class="font-body-sm text-body-sm text-inverse-primary line-clamp-2">I will forever sleep beside the orange doll. 🧡</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-inverse-primary group-hover:translate-x-1 transition-transform">schedule</span>
+</div>
+<div class="hidden absolute inset-0 bg-[#f5ebd6]/95 p-space-sm flex flex-col items-center justify-center text-center transform -rotate-4 border-2 border-dashed border-secondary-container" id="stamp-4">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-[#2b2420] font-bold" id="solved-name-4">Janani</span>
+<span class="font-label-sm text-label-sm text-inverse-primary mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- NOTE 5: Karaoke Disaster Archive -->
+<div class="absolute top-[48%] right-[3%] w-60 p-space-md bg-primary-fixed-dim text-on-primary-fixed shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-5" onclick="openSecretNote(5)">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-primary-fixed-variant pb-1 mb-2">
+<span>CASE FILE #05</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-on-primary-fixed leading-tight mb-1">Wish I Was There</p>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant line-clamp-2">I wish I could be there with you... and you have good friends just like us! Guess who's missing? 👀</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed-variant group-hover:translate-x-1 transition-transform">mic</span>
+</div>
+<div class="hidden absolute inset-0 bg-primary-fixed-dim/95 p-space-sm flex flex-col items-center justify-center text-center transform rotate-3 border-2 border-dashed border-secondary-container" id="stamp-5">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-on-primary-fixed font-bold" id="solved-name-5">Satyankar</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- NOTE 6: Library Sleep Study -->
+<div class="absolute bottom-[4%] right-[22%] w-60 p-space-md bg-primary-fixed text-on-primary-fixed shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform rotate-3 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-6" onclick="openSecretNote(6)">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-primary-fixed-variant pb-1 mb-2">
+<span>CASE FILE #06</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-on-primary-fixed leading-tight mb-1">Since Sixth Class</p>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant line-clamp-2">Sixth class nunchi computer lab and study hours... gurthunnaya? 👀</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed-variant group-hover:translate-x-1 transition-transform">menu_book</span>
+</div>
+<div class="hidden absolute inset-0 bg-primary-fixed/95 p-space-sm flex flex-col items-center justify-center text-center transform -rotate-2 border-2 border-dashed border-secondary-container" id="stamp-6">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-on-primary-fixed font-bold" id="solved-name-6">Rithvika</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- NOTE 7: The Stolen Hoodie Case -->
+<div class="absolute bottom-[5%] left-[25%] w-60 p-space-md bg-[#eadbbf] text-[#2b2420] shadow-[0_12px_24px_rgba(0,0,0,0.6)] rounded-sm cursor-pointer transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-200 group" id="note-card-7" onclick="openSecretNote(7)">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-secondary-container shadow-[0_3px_6px_rgba(0,0,0,0.6)] flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pb-1 mb-2">
+<span>CASE FILE #07</span>
+
+</div>
+<p class="font-headline-sm text-headline-sm font-bold text-[#2b2420] leading-tight mb-1">One Second Late 🎀</p>
+<p class="font-body-sm text-body-sm text-inverse-primary line-clamp-2">I missed the ribbon 🎀 by just one second.</p>
+<div class="mt-3 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">SOLVE ➔</span>
+<span class="material-symbols-outlined text-[16px] text-inverse-primary group-hover:translate-x-1 transition-transform">checkroom</span>
+</div>
+<div class="hidden absolute inset-0 bg-[#eadbbf]/95 p-space-sm flex flex-col items-center justify-center text-center transform rotate-4 border-2 border-dashed border-secondary-container" id="stamp-7">
+<span class="font-label-sm text-label-sm text-secondary-container tracking-widest font-bold">CASE SOLVED</span>
+<span class="font-headline-sm text-headline-sm text-[#2b2420] font-bold" id="solved-name-7">Arun</span>
+<span class="font-label-sm text-label-sm text-inverse-primary mt-1">Tap to Replay 🎬</span>
+</div>
+</div>
+<!-- 3. CENTRAL FINAL CASE FILE -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 p-space-lg bg-[#251e1a] text-primary-fixed rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-20 cursor-pointer transform hover:scale-105 transition-all duration-300" id="final-case-file" onclick="handleFinalCaseClick()">
+<!-- Brass Paper Clip Graphic -->
+<div class="absolute -top-4 right-8 w-6 h-12 rounded-t-full bg-outline-variant/40 shadow-inner flex items-center justify-center">
+<div class="w-3 h-8 rounded-t-full bg-surface-container-high"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm tracking-widest text-secondary pb-2 border-b border-surface-container-highest">
+<span>TOP SECRET FILE</span>
+<span id="final-lock-status">🔒 LOCKED</span>
+</div>
+<div class="my-space-md text-center">
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary tracking-wide mb-2">
+            FINAL CASE FILE
+          </h2>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim mt-2 italic" id="final-subtext">
+            Unlock all 7 case files to crack the master wax seal!
+          </p>
+</div>
+<!-- 3D Terracotta Wax Seal -->
+<div class="flex justify-center my-space-sm">
+<div class="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center shadow-[0_8px_16px_rgba(0,0,0,0.7),inset_0_2px_4px_rgba(255,255,255,0.4)] transition-transform duration-300" id="wax-seal">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-secondary/60 flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-primary-fixed tracking-tighter">R29</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed -mt-1 tracking-widest">SEAL</span>
+</div>
+</div>
+</div>
+<div class="text-center font-label-sm text-label-sm text-outline tracking-wider mt-2" id="final-file-cta">
+          CLUES REMAINING: <span id="remaining-count">7</span>
+</div>
+</div>
+</div>
+<!-- Vignette Typewriter Area Overlap Ambient Accent -->
+
+</div>
+<!-- INTERACTIVE CASE FILE MODAL -->
+<div class="fixed inset-0 z-50 bg-surface/85 backdrop-blur-md hidden items-center justify-center p-space-md overflow-y-auto" id="note-modal">
+<div class="relative w-full max-w-2xl bg-primary-fixed text-[#2b2420] p-space-xl rounded-sm shadow-[0_25px_60px_rgba(0,0,0,0.9)] transform transition-transform duration-300">
+<!-- Close Brass Button -->
+<button class="absolute top-4 right-4 text-[#2b2420]/70 hover:text-[#2b2420] transition-colors p-1" onclick="closeNoteModal()">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<!-- Vintage Dispatch Header -->
+<div class="flex items-center justify-between border-b border-[#2b2420]/20 pb-space-sm mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container font-bold">CASE EVIDENCE TRANSCRIPT</span>
+<h2 class="font-headline-md text-headline-md font-bold text-[#2b2420]" id="modal-title">CASE FILE #01</h2>
+</div>
+<span class="font-label-md text-label-md px-2 py-1 bg-surface-container-high text-primary-fixed rounded font-bold">CONFIDENTIAL</span>
+</div>
+<!-- 3 Sections on Manila Stationery -->
+<div class="space-y-space-md text-[#2b2420]">
+<!-- Sweet Message -->
+<div class="bg-primary-fixed-dim/40 p-space-md rounded-sm">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary-container font-bold mb-1">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+            SWEET MESSAGE
+          </div>
+<p class="font-body-md text-body-md leading-relaxed text-[#2b2420]" id="modal-sweet-message">
+            "You make even the most ordinary days feel special! Thank you for always bringing sunshine and endless laughter into our lives!"
+          </p>
+</div>
+<!-- Favorite Memory -->
+<div class="bg-primary-fixed-dim/40 p-space-md rounded-sm">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-secondary-container font-bold mb-1">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+            <span id="memory-section-label">OUR FAVORITE MEMORY</span>
+          </div>
+<p class="font-body-md text-body-md leading-relaxed text-[#2b2420]" id="modal-memory">
+            "I'll never forget that one spontaneous road trip where we got lost, ate roadside snacks in the pouring rain, and laughed till our stomachs hurt!"
+          </p>
+</div>
+<!-- Secret Clue -->
+<div class="bg-tertiary-container/30 p-space-md rounded-sm border-l-4 border-tertiary-container">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm uppercase tracking-wider text-[#5d4201] font-bold mb-1">
+<span class="material-symbols-outlined text-[16px]">search</span>
+            SECRET CLUE
+          </div>
+<p class="font-body-md text-body-md italic text-[#2b2420]" id="modal-clue">
+            "I'm the person who always says 'I'll be there in five minutes!' (and arrives 45 minutes later with fresh iced coffee)."
+          </p>
+</div>
+</div>
+<!-- GUESSING WORKSPACE -->
+<div class="mt-space-lg pt-space-md border-t border-[#2b2420]/20" id="guessing-area">
+<label class="block font-headline-sm text-headline-sm font-bold text-[#2b2420] mb-1" for="detective-guess-input">
+          Who do you think wrote this, Rohithaaaa?
+        </label>
+<p class="font-label-sm text-label-sm text-inverse-primary mb-3">Type their first name below or check a hint if you're stumped:</p>
+<div class="flex flex-col sm:flex-row gap-space-sm items-stretch">
+<div class="relative flex-grow">
+<input class="w-full bg-[#fdfaf5] text-[#2b2420] px-4 py-2.5 rounded font-body-md text-body-md border border-[#2b2420]/30 focus:outline-none focus:ring-2 focus:ring-secondary-container" id="detective-guess-input" placeholder="Enter your guess..." type="text">
+</div>
+<button class="px-space-md py-2.5 rounded bg-surface-container-high text-primary-fixed hover:bg-surface-container-highest transition-colors font-label-md text-label-md flex items-center justify-center gap-1" onclick="revealHint()" type="button">
+<span class="material-symbols-outlined text-[16px]">help</span>
+            NEED A HINT?
+          </button>
+<button class="px-space-lg py-2.5 rounded bg-secondary-container text-primary hover:bg-[#a62b10] transition-colors font-label-md text-label-md uppercase tracking-wider shadow-md" onclick="submitDetectiveGuess()" type="button">
+            SUBMIT GUESS
+          </button>
+</div>
+<p class="hidden mt-2 p-2 bg-surface-container-low text-primary-fixed text-label-sm rounded font-label-sm" id="hint-text"></p>
+</div>
+<!-- SOLVED NOTE REPLAY AREA (Only when reopening a previously solved note) -->
+<div class="hidden mt-space-lg pt-space-md border-t border-[#2b2420]/20 text-center" id="solved-replay-area">
+  <div class="inline-block px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold uppercase tracking-widest mb-2">CASE ALREADY SOLVED</div>
+  <p class="font-headline-sm text-headline-sm font-bold text-[#2b2420] mb-1" id="solved-replay-title"></p>
+  <p class="font-body-sm text-body-sm text-inverse-primary mb-space-md">You can revisit this message and replay the birthday wish anytime.</p>
+  <button class="px-space-lg py-space-sm rounded bg-secondary-container text-primary font-headline-sm text-headline-sm hover:scale-105 transition-transform shadow-lg inline-flex items-center gap-2" onclick="watchBirthdayWish()" type="button">
+    <span class="material-symbols-outlined text-[22px]">replay</span>
+    REPLAY BIRTHDAY WISH
+  </button>
+</div>
+</div>
+</div>
+<!-- SEPARATE GUESS RESULT OVERLAY: correct/wrong results appear here, never under the message -->
+<div class="fixed inset-0 z-[60] bg-surface-container-lowest/90 backdrop-blur-md hidden items-center justify-center p-space-md overflow-hidden" id="guess-result-overlay">
+  <div class="relative w-full max-w-2xl bg-primary-fixed text-[#2b2420] px-space-xl py-space-xl rounded-sm shadow-[0_30px_80px_rgba(0,0,0,0.95)] border-2 border-[#cfc6b2] text-center overflow-hidden" id="guess-result-card">
+    <button class="absolute top-4 right-4 text-[#2b2420]/60 hover:text-[#2b2420] transition-colors z-30" onclick="closeGuessResult()" type="button" aria-label="Close result">
+      <span class="material-symbols-outlined text-[26px]">close</span>
+    </button>
+    <div class="relative z-10">
+      <div class="inline-block px-4 py-1 rounded-full text-label-sm font-bold uppercase tracking-widest mb-3" id="result-badge"></div>
+      <h3 class="font-headline-lg text-headline-lg font-bold mb-2 leading-tight" id="result-headline"></h3>
+      <p class="font-body-md text-body-md mb-space-lg max-w-xl mx-auto leading-relaxed" id="result-subtext"></p>
+      <button class="w-full sm:w-auto px-space-xl py-space-md rounded bg-secondary-container text-primary font-headline-sm text-headline-sm hover:scale-105 transition-transform shadow-xl inline-flex items-center justify-center gap-2" onclick="watchBirthdayWish()" type="button">
+        <span class="material-symbols-outlined text-[24px]">smart_display</span>
+        WATCH YOUR BIRTHDAY WISH
+      </button>
+    </div>
+  </div>
+</div>
+<!-- CINEMATIC BIRTHDAY VIDEO PLAYER OVERLAY -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl hidden flex-col items-center justify-center p-space-md" id="video-overlay">
+<div class="w-full max-w-4xl flex flex-col gap-space-md">
+<!-- Player Header -->
+<div class="flex items-center justify-between text-on-surface">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">TRANSMISSION ARCHIVE // RECORDING</span>
+<h2 class="font-headline-lg text-headline-lg text-primary" id="video-sender-name">Birthday Recording</h2>
+</div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md flex items-center gap-1 transition-colors" onclick="closeVideoPlayer()">
+<span class="material-symbols-outlined text-[18px]">keyboard_backspace</span>
+          BACK TO MYSTERY BOARD
+        </button>
+</div>
+<!-- Native video player: local, optimized birthday recordings for the seven friends. -->
+<div class="relative w-full aspect-video bg-black rounded-lg overflow-hidden shadow-2xl flex items-center justify-center border border-outline-variant/30">
+  <video id="birthday-video" class="w-full h-full object-contain hidden" controls preload="auto" playsinline>
+    Your browser does not support embedded video.
+  </video>
+  <!-- Playback status is visible if a video is missing, blocked, or buffering. -->
+  <div id="video-load-status" class="absolute inset-0 flex items-center justify-center p-6 bg-[#18120f]/95 text-center text-white hidden" role="status" aria-live="polite">
+    <div class="flex flex-col items-center gap-3 max-w-lg">
+      <span class="material-symbols-outlined text-[44px] text-secondary">smart_display</span>
+      <p id="video-load-message" class="font-body-md text-base">Loading your birthday wish...</p>
+      <button type="button" id="video-retry-button" class="hidden px-5 py-3 rounded bg-[#891e07] text-white font-bold" onclick="retryBirthdayVideo()">PLAY / RETRY VIDEO</button>
+      <a id="video-direct-link" class="hidden underline text-[#ffb4a4] text-sm" target="_blank" rel="noopener">Open this MP4 directly</a>
+      <p id="video-help-text" class="hidden text-xs text-[#e9d8cf]">If the recording cannot load, extract the entire website ZIP and use START_WEBSITE.bat. Keep the assets folder next to game.html.</p>
+    </div>
+  </div>
+  <div id="video-missing" class="absolute inset-0 flex flex-col gap-3 items-center justify-center p-6 text-center text-primary-fixed bg-gradient-to-br from-[#201711] to-[#0d0907]">
+    <span class="material-symbols-outlined text-[44px] text-secondary">movie</span>
+    <span class="font-headline-md text-headline-md text-primary">Birthday video not added yet</span>
+    <p class="font-body-md text-body-md text-primary-fixed-dim max-w-lg">This birthday wish is temporarily unavailable. Please check the video file.</p>
+  </div>
+</div>
+<!-- Quick Note Underneath -->
+<div class="p-space-sm bg-surface-container rounded flex items-center justify-between text-on-surface-variant font-body-sm">
+<span>Confidential Birthday Memory safely filed into Rohitha's birthday case file.</span>
+<button class="text-secondary font-label-sm uppercase hover:underline" onclick="closeVideoPlayer()">
+          Return to Corkboard ➔
+        </button>
+</div>
+</div>
+</div>
+<!-- FINAL CASE FILE MODAL -->
+<div class="fixed inset-0 z-50 bg-surface/90 backdrop-blur-xl hidden items-center justify-center p-space-md" id="final-modal">
+<div class="relative w-full max-w-3xl bg-primary-fixed text-[#2b2420] p-space-xl rounded-sm shadow-[0_30px_70px_rgba(0,0,0,0.95)] border-4 border-double border-secondary-container">
+<button class="absolute top-4 right-4 text-[#2b2420]/70 hover:text-[#2b2420]" onclick="closeFinalModal()">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+<div class="text-center space-y-space-sm mb-space-lg">
+<span class="px-4 py-1 rounded bg-secondary-container text-primary font-label-sm uppercase tracking-widest font-bold">
+          DOSSIER 29 // MASTER UNLOCK
+        </span>
+<h2 class="font-headline-xl text-headline-xl font-bold text-[#2b2420]">
+          HAPPY BIRTHDAY, ROHITHA! 🎉
+        </h2>
+<p class="font-headline-sm text-headline-sm italic text-inverse-primary">
+          "Seven friends. Seven memories. So much love."
+        </p>
+</div>
+<div class="bg-primary-fixed-dim/50 p-space-md rounded-sm border-l-4 border-secondary-container mb-space-lg space-y-2">
+<p class="font-body-lg text-body-lg text-[#2b2420] leading-relaxed">
+          Case closed, Rohithaaaa! You solved every mystery, found every friend and opened every birthday wish. The real mystery was always how one person could mean so much to so many people. Happyyyy Birthdayyyy, Gorgeoussss! Never lose your smileeeee! ❤️
+        </p>
+<p class="font-body-md text-body-md text-on-primary-fixed-variant">
+          Every little note came from someone whose life you have made brighter. These messages are yours to revisit whenever you like.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-space-md justify-center items-center">
+<button class="w-full sm:w-auto px-space-xl py-space-md rounded bg-secondary-container text-primary font-headline-sm text-headline-sm hover:scale-105 transition-transform shadow-xl flex items-center justify-center gap-2" onclick="closeFinalModal()">
+<span class="material-symbols-outlined text-[26px]">celebration</span>
+          REVISIT ALL WISHES
+        </button>
+<button class="w-full sm:w-auto px-space-lg py-space-md rounded bg-surface-container-high text-primary-fixed font-label-md hover:bg-surface-container-highest transition-colors" onclick="closeFinalModal()">
+          RETURN TO DESK
+        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- COMPONENT LOGIC SCRIPT -->
+<script>
+  // Seven approved birthday case files in the confirmed friend/video order.
+  const mysteryNotes = {
+    "1": {
+        "title": "CASE FILE #01",
+        "video": "assets/videos/krishnaja.mp4",
+        "topic": "Muddy Fellow ♡",
+        "friend": "Krishnaja",
+        "aliases": [
+            "krishnaja",
+            "krishna ja",
+            "krishnajaa"
+        ],
+        "sweet": "I love you so much, muddy fellow! ❤️",
+        "memory": "Us having lunch together is one of my favorite memories. 🥹",
+        "clue": "I can sing your favorite song for you. 🎶",
+        "hint": "Think of the friend who could sing your favorite song for you."
+    },
+    "2": {
+        "title": "CASE FILE #02",
+        "video": "assets/videos/triveni.mp4",
+        "topic": "Your Vlog Partner",
+        "friend": "Triveni",
+        "aliases": [
+            "triveni",
+            "trivenii"
+        ],
+        "sweet": "I love youuu so muchh, Rohiii! ❤️ You always feel like home to me, someone I can rely on or ask for a shoulder when life gives me lemons. 🤗 Waiting to create more memories with you, babe! 😘",
+        "memory": "My favorite memories with you happen whenever we're together, but especially our Wonderla trip and study hours. ❤️ I can't get over those endless laughs! 😚 And whenever we're trying to figure things out and you ask me to chat in your place, it'll always be my favorite. 😭😂",
+        "clue": "Your vlog and laughing partner. 😘",
+        "hint": "Wonderla, study hours and those never-ending random vlogs..."
+    },
+    "3": {
+        "title": "CASE FILE #03",
+        "video": "assets/videos/pallavi.mp4",
+        "topic": "Wonderla or ISRO?",
+        "friend": "Pallavi",
+        "aliases": [
+            "pallavi",
+            "pallavii"
+        ],
+        "sweet": "You are one of the sweetest and kindest people I know. ❤️",
+        "memory": "My favorite memories include our trips to Wonderla or ISRO. 🥹",
+        "clue": "You know who I am. 🌝",
+        "hint": "Remember those Wonderla and ISRO trips together?"
+    },
+    "4": {
+        "title": "CASE FILE #04",
+        "video": "assets/videos/janani.mp4",
+        "topic": "The Orange Doll",
+        "friend": "Janani",
+        "aliases": [
+            "janani",
+            "jananii"
+        ],
+        "sweet": "Don't stop showing your eluka pallu to the world, Ammuluuuuuu! Ilysm! 😘",
+        "memory": "The promises I made in the letter I wrote for you are still a work in progress! ❤️",
+        "clue": "I will forever sleep beside the orange doll. 🧡",
+        "hint": "Think of the orange doll, a letter and its promises."
+    },
+    "5": {
+        "title": "CASE FILE #05",
+        "video": "assets/videos/satyankar.mp4",
+        "topic": "Wish I Was There",
+        "friend": "Satyankar",
+        "aliases": [
+            "satyankar",
+            "satya",
+            "sathyankar"
+        ],
+        "sweet": "I hope you achieve everything in your life. Many more happy returns of the day! ❤️",
+        "memory": "I wish I was there with you right now, celebrating with all our friends. 🥹",
+        "clue": "I wish I could be there with you... and you have good friends just like us! Guess who's missing? 👀",
+        "hint": "Someone missing the celebration but wishing you the very best."
+    },
+    "6": {
+        "title": "CASE FILE #06",
+        "video": "assets/videos/rithvika.mp4",
+        "topic": "Since Sixth Class",
+        "friend": "Rithvika",
+        "aliases": [
+            "rithvika",
+            "rithwika",
+            "rithvikaa"
+        ],
+        "sweet": "Mana friendship eppudu ilaage undaalani korukuntunna. ❤️",
+        "memory": "Our memories from sixth class, the computer lab, and study hours will always be special.",
+        "clue": "Sixth class nunchi computer lab and study hours... gurthunnaya? 👀",
+        "hint": "Think of someone from sixth class and the computer lab days."
+    },
+    "7": {
+        "title": "CASE FILE #07",
+        "video": "assets/videos/arun.mp4",
+        "topic": "One Second Late 🎀",
+        "friend": "Arun",
+        "aliases": [
+            "arun",
+            "arunn"
+        ],
+        "sweet": "Even if I'm one second late, I wouldn't miss wishing you a very happy birthday! ❤️",
+        "memory": "That unforgettable ribbon moment... I missed it by just one second! 🎀😂",
+        "clue": "I missed the ribbon 🎀 by just one second.",
+        "hint": "One second, one ribbon... who was late?"
+    }
+};
+
+  const STORAGE_KEY = 'project29_rohitha_seven_friends_v1';
+  const totalNotes = Object.keys(mysteryNotes).length;
+  let solvedNotes = new Set();
+  let currentActiveNoteId = null;
+  function updateProgress() {
+    document.getElementById('progress-badge').textContent = `${solvedNotes.size} / ${totalNotes} WISHES UNLOCKED`;
+    document.getElementById('remaining-count').textContent = Math.max(0, totalNotes - solvedNotes.size);
+  }
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...solvedNotes])); } catch (_) {}
+  }
+  function restoreProgress() {
+    let old = [];
+    try { old = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) {}
+    if (!Array.isArray(old)) old = [];
+    old.forEach(id => { if (mysteryNotes[id]) markNoteAsSolved(Number(id), false); });
+    updateProgress();
+  }
+  document.addEventListener('DOMContentLoaded', restoreProgress);
+
+
+  // Sound is ON by default. Browsers may delay non-interaction audio until the first tap/click.
+  let soundEnabled = true;
+
+  const correctGuessAudio = new Audio('assets/audio/correct_spiderman.mp3');
+  const wrongGuessAudios = [
+    new Audio('assets/audio/wrong_1.mp3'),
+    new Audio('assets/audio/wrong_2.mp3'),
+    new Audio('assets/audio/wrong_3.mp3'),
+    new Audio('assets/audio/wrong_fahhh.mp3')
+  ];
+  correctGuessAudio.preload = 'auto';
+  correctGuessAudio.volume = 0.95;
+  wrongGuessAudios.forEach(a => { a.preload = 'auto'; a.volume = 0.95; });
+  let lastWrongSoundIndex = -1;
+
+  function stopResultSounds() {
+    [correctGuessAudio, ...wrongGuessAudios].forEach(a => {
+      try { a.pause(); a.currentTime = 0; } catch (_) {}
+    });
+  }
+
+  function playGuessResultSound(isCorrect) {
+    if (!soundEnabled) return;
+    stopResultSounds();
+    let chosen;
+    if (isCorrect) {
+      chosen = correctGuessAudio;
+    } else {
+      let idx = Math.floor(Math.random() * wrongGuessAudios.length);
+      if (wrongGuessAudios.length > 1 && idx === lastWrongSoundIndex) {
+        idx = (idx + 1 + Math.floor(Math.random() * (wrongGuessAudios.length - 1))) % wrongGuessAudios.length;
+      }
+      lastWrongSoundIndex = idx;
+      chosen = wrongGuessAudios[idx];
+    }
+    try {
+      chosen.currentTime = 0;
+      chosen.play().catch(() => {});
+    } catch (_) {}
+  }
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const symbol = document.querySelector('[title^="Toggle sound"] .material-symbols-outlined');
+    if (symbol) symbol.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+    if (!soundEnabled) stopResultSounds();
+  }
+  function playClickAudio(type) {
+    if (!soundEnabled) return;
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'pin') {
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } else if (type === 'stamp') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+      }
+    } catch(e) {
+      // Audio fallback silent
+    }
+  }
+
+  function openSecretNote(id) {
+    playClickAudio('pin');
+    currentActiveNoteId = id;
+    const note = mysteryNotes[id];
+    const isSolved = solvedNotes.has(id);
+
+    document.getElementById('modal-title').textContent = note.title;
+    document.getElementById('modal-sweet-message').textContent = `"${note.sweet}"`;
+    document.getElementById('modal-memory').textContent = `"${note.memory}"`;
+    document.getElementById('memory-section-label').textContent = (id === 5 ? 'A PERSONAL NOTE' : 'OUR FAVORITE MEMORY');
+    document.getElementById('modal-clue').textContent = `"${note.clue}"`;
+
+    const guessingArea = document.getElementById('guessing-area');
+    const solvedReplayArea = document.getElementById('solved-replay-area');
+    const hintText = document.getElementById('hint-text');
+    const inputField = document.getElementById('detective-guess-input');
+
+    hintText.classList.add('hidden');
+    inputField.value = '';
+
+    if (isSolved) {
+      guessingArea.classList.add('hidden');
+      solvedReplayArea.classList.remove('hidden');
+      document.getElementById('solved-replay-title').textContent = `It was ${note.friend}!`;
+    } else {
+      guessingArea.classList.remove('hidden');
+      solvedReplayArea.classList.add('hidden');
+    }
+
+    const modal = document.getElementById('note-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeNoteModal() {
+    const modal = document.getElementById('note-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function revealHint() {
+    if (!currentActiveNoteId) return;
+    const note = mysteryNotes[currentActiveNoteId];
+    const hintText = document.getElementById('hint-text');
+    hintText.textContent = `🔍 HINT: ${note.hint}`;
+    hintText.classList.remove('hidden');
+  }
+
+
+  function playCorrectGuessPop() {
+    const resultNotice = document.getElementById('guess-result-card');
+    if (!resultNotice) return;
+
+    // Restart the pop sequence every time a correct result is shown.
+    resultNotice.classList.remove('success-pop', 'wrong-pop');
+    resultNotice.querySelectorAll('.success-confetti, .wrong-shockwave, .wrong-x-flash, .wrong-burst').forEach(el => el.remove());
+    void resultNotice.offsetWidth;
+    resultNotice.classList.add('success-pop');
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const colors = ['#C84B31', '#C5A059', '#E9C176', '#891E07', '#F5EBD6'];
+    const pieces = 18;
+    for (let i = 0; i < pieces; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'success-confetti';
+      const angle = (Math.PI * 2 * i) / pieces + (i % 2 ? 0.09 : -0.06);
+      const distance = 85 + (i % 5) * 16;
+      piece.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty('--dy', `${Math.sin(angle) * distance - 18}px`);
+      piece.style.setProperty('--rot', `${120 + (i * 47) % 260}deg`);
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${(i % 4) * 0.025}s`;
+      if (i % 3 === 0) piece.style.borderRadius = '50%';
+      resultNotice.appendChild(piece);
+      piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    }
+  }
+
+
+  function playWrongGuessPop() {
+    const resultNotice = document.getElementById('guess-result-card');
+    if (!resultNotice) return;
+
+    resultNotice.classList.remove('success-pop', 'wrong-pop');
+    resultNotice.querySelectorAll('.success-confetti, .wrong-shockwave, .wrong-x-flash, .wrong-burst').forEach(el => el.remove());
+    void resultNotice.offsetWidth;
+    resultNotice.classList.add('wrong-pop');
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    // A quick red shockwave + oversized ink-X makes the miss feel playful and dramatic.
+    const ring = document.createElement('span');
+    ring.className = 'wrong-shockwave';
+    resultNotice.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
+
+    const xMark = document.createElement('span');
+    xMark.className = 'wrong-x-flash';
+    xMark.textContent = '×';
+    resultNotice.appendChild(xMark);
+    xMark.addEventListener('animationend', () => xMark.remove(), { once: true });
+
+    const colors = ['#891E07', '#C84B31', '#6A1A0C', '#C5A059', '#2B2420'];
+    const pieces = 14;
+    for (let i = 0; i < pieces; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'wrong-burst';
+      const angle = (Math.PI * 2 * i) / pieces + (i % 2 ? .12 : -.08);
+      const distance = 58 + (i % 4) * 13;
+      piece.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty('--dy', `${Math.sin(angle) * distance - 8}px`);
+      piece.style.setProperty('--rot', `${90 + (i * 43) % 220}deg`);
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = `${(i % 3) * .025}s`;
+      resultNotice.appendChild(piece);
+      piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    }
+  }
+
+  function submitDetectiveGuess() {
+    if (!currentActiveNoteId) return;
+    const note = mysteryNotes[currentActiveNoteId];
+    const inputVal = document.getElementById('detective-guess-input').value.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!inputVal) {
+      const field = document.getElementById('detective-guess-input');
+      field.setCustomValidity('Please enter a name first.');
+      field.reportValidity();
+      field.addEventListener('input', () => field.setCustomValidity(''), { once: true });
+      return;
+    }
+    const isCorrect = note.aliases.some(alias => inputVal === alias.trim().toLowerCase());
+    const guessingArea = document.getElementById('guessing-area');
+    const resultNotice = document.getElementById('guess-result-card');
+    const badge = document.getElementById('result-badge');
+    const headline = document.getElementById('result-headline');
+    const subtext = document.getElementById('result-subtext');
+
+    // Dedicated result audio is played below for correct/wrong outcomes.
+
+    // Close the secret-message card first, then reveal a completely separate result card.
+    closeNoteModal();
+    const resultOverlay = document.getElementById('guess-result-overlay');
+    resultOverlay.classList.remove('hidden');
+    resultOverlay.classList.add('flex');
+    resultNotice.classList.remove('success-pop', 'wrong-pop');
+    resultNotice.querySelectorAll('.success-confetti, .wrong-shockwave, .wrong-x-flash, .wrong-burst').forEach(el => el.remove());
+
+    if (isCorrect) {
+      resultNotice.style.borderColor = '#2a683e';
+      badge.className = "inline-block px-4 py-1 rounded-full text-label-sm font-bold uppercase tracking-widest mb-2 bg-[#2a683e] text-primary";
+      badge.textContent = "SOLVED WITH BRILLIANCE";
+      headline.textContent = "CONGRATULATIONS, DETECTIVE ROHITHA!";
+      subtext.textContent = `Yessss Rohithaaaa! You guessed correctly — it is indeed ${note.friend}! Check out the video message they prepared!`;
+      playGuessResultSound(true);
+      playCorrectGuessPop();
+    } else {
+      resultNotice.style.borderColor = '#891e07';
+      badge.className = "inline-block px-4 py-1 rounded-full text-label-sm font-bold uppercase tracking-widest mb-2 bg-secondary-container text-primary";
+      badge.textContent = "AYYOOO ROHITHAAA!";
+      headline.textContent = "Next time manchiga guess cheyu Rohitha!";
+      subtext.textContent = `Parledhu leee! It was actually ${note.friend}! Your personalized birthday dispatch is still ready for you!`;
+      playGuessResultSound(false);
+      playWrongGuessPop();
+    }
+
+    markNoteAsSolved(currentActiveNoteId);
+  }
+
+  function markNoteAsSolved(id, persist = true) {
+    if (solvedNotes.has(id)) return;
+    solvedNotes.add(id);
+
+    const note = mysteryNotes[id];
+    
+    // Show Solved Stamp on Board
+    const stampEl = document.getElementById(`stamp-${id}`);
+    const nameEl = document.getElementById(`solved-name-${id}`);
+    if (stampEl && nameEl) {
+      nameEl.textContent = note.friend;
+      stampEl.classList.remove('hidden');
+    }
+
+    // Glow the connection thread
+    const threadEl = document.getElementById(`thread-${id}`);
+    if (threadEl) {
+      threadEl.setAttribute('stroke', '#ffb4a4');
+      threadEl.setAttribute('stroke-width', '3.5');
+      threadEl.setAttribute('stroke-dasharray', '0');
+      threadEl.style.filter = "url(#thread-glow)";
+    }
+
+    // Pip indicator update
+    const pipEl = document.getElementById(`pip-${id}`);
+    if (pipEl) {
+      pipEl.classList.remove('bg-outline-variant');
+      pipEl.classList.add('bg-secondary');
+    }
+
+    // Update Counters
+    const count = solvedNotes.size;
+    updateProgress();
+    if (persist) saveProgress();
+
+    // Check if all seven cases are solved
+    if (count === totalNotes) {
+      triggerFinalUnlockState();
+    }
+  }
+
+  function triggerFinalUnlockState() {
+    const finalFile = document.getElementById('final-case-file');
+    const lockStatus = document.getElementById('final-lock-status');
+    const subtext = document.getElementById('final-subtext');
+    const seal = document.getElementById('wax-seal');
+    const cta = document.getElementById('final-file-cta');
+
+    lockStatus.textContent = "🔓 READY TO OPEN";
+    lockStatus.className = "text-secondary animate-pulse font-bold";
+    subtext.textContent = "ALL MYSTERIES SOLVED! Click to unveil your Grand Birthday Finale!";
+    cta.innerHTML = "<span class='text-primary font-bold tracking-widest'>TAP TO BREAK SEAL &amp; CELEBRATE ➔</span>";
+    seal.classList.add('animate-bounce');
+    seal.classList.replace('bg-secondary-container', 'bg-tertiary-container');
+    finalFile.classList.add('ring-4', 'ring-secondary');
+  }
+
+  function handleFinalCaseClick() {
+    if (solvedNotes.size < totalNotes) {
+      // Tactile locked shake
+      const finalFile = document.getElementById('final-case-file');
+      finalFile.classList.add('translate-x-2');
+      setTimeout(() => finalFile.classList.remove('translate-x-2'), 100);
+      alert("Not so fast, Rohithaaaa! A few more secrets are waiting on the corkboard for you! Unlock all the notes first!");
+    } else {
+      playClickAudio('stamp');
+      const finalModal = document.getElementById('final-modal');
+      finalModal.classList.remove('hidden');
+      finalModal.classList.add('flex');
+    }
+  }
+
+  function closeFinalModal() {
+    const finalModal = document.getElementById('final-modal');
+    finalModal.classList.add('hidden');
+    finalModal.classList.remove('flex');
+  }
+
+  function closeGuessResult() {
+    const overlay = document.getElementById('guess-result-overlay');
+    const card = document.getElementById('guess-result-card');
+    if (overlay) {
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+    if (card) {
+      card.classList.remove('success-pop', 'wrong-pop');
+      card.style.borderColor = '#cfc6b2';
+      card.querySelectorAll('.success-confetti, .wrong-shockwave, .wrong-x-flash, .wrong-burst').forEach(el => el.remove());
+    }
+  }
+
+  // The ZIP contains real local MP4 files. Show actionable playback diagnostics
+  // rather than an empty gray player if the browser cannot resolve them.
+  let activeVideoRequestId = 0;
+  let videoLoadingTimeout = null;
+
+  function setBirthdayVideoStatus(message, options = {}) {
+    const panel = document.getElementById('video-load-status');
+    document.getElementById('video-load-message').textContent = message;
+    document.getElementById('video-retry-button').classList.toggle('hidden', !options.retry);
+    document.getElementById('video-direct-link').classList.toggle('hidden', !options.link);
+    document.getElementById('video-help-text').classList.toggle('hidden', !options.help);
+    panel.classList.toggle('hidden', !options.show);
+    panel.classList.toggle('flex', !!options.show);
+  }
+
+  function retryBirthdayVideo() {
+    const video = document.getElementById('birthday-video');
+    if (!video.currentSrc && !video.src) return;
+    setBirthdayVideoStatus('Opening your birthday wish...', {show:true});
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) video.load();
+    const promise = video.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(() => setBirthdayVideoStatus('Press play below or open the recording directly.', {show:true,retry:true,link:true,help:true}));
+    }
+  }
+
+  function watchBirthdayWish() {
+    stopResultSounds();
+    closeNoteModal();
+    closeGuessResult();
+    if (!currentActiveNoteId || !mysteryNotes[currentActiveNoteId]) return;
+
+    const note = mysteryNotes[currentActiveNoteId];
+    const overlay = document.getElementById('video-overlay');
+    const video = document.getElementById('birthday-video');
+    const missing = document.getElementById('video-missing');
+    const directLink = document.getElementById('video-direct-link');
+    const requestId = ++activeVideoRequestId;
+    if (videoLoadingTimeout) clearTimeout(videoLoadingTimeout);
+
+    document.getElementById('video-sender-name').textContent = `${note.friend}'s Birthday Wish`;
+    // Important: make the player visible BEFORE loading/playing the video.
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.onloadeddata = null;
+    video.onerror = null;
+    video.oncanplay = null;
+    video.load();
+
+    if (!note.video) {
+      video.classList.add('hidden');
+      missing.classList.remove('hidden');
+      setBirthdayVideoStatus('', {show:false});
+      return;
+    }
+    missing.classList.add('hidden');
+    video.classList.remove('hidden');
+    const resolvedURL = new URL(note.video, document.baseURI).href;
+    directLink.href = resolvedURL;
+    const posterFile = note.video.replace('/videos/', '/posters/').replace(/\.mp4$/i,'.jpg');
+    video.poster = new URL(posterFile, document.baseURI).href;
+    setBirthdayVideoStatus('Loading ' + note.friend + "'s birthday wish...", {show:true});
+
+    video.onerror = () => {
+      if (requestId !== activeVideoRequestId) return;
+      const details = video.error ? ` (error ${video.error.code})` : '';
+      setBirthdayVideoStatus('The video file could not be loaded' + details + '.', {show:true,retry:true,link:true,help:true});
+    };
+    const onReady = () => {
+      if (requestId !== activeVideoRequestId) return;
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        setBirthdayVideoStatus('', {show:false});
+        if (videoLoadingTimeout) clearTimeout(videoLoadingTimeout);
+      }
+    };
+    video.onloadeddata = onReady;
+    video.oncanplay = onReady;
+    video.src = resolvedURL;
+    video.load();
+    // This function is reached via the explicit WATCH button, so play has a
+    // user gesture. When the browser rejects it, provide a visible retry.
+    const promise = video.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(err => {
+        if (requestId !== activeVideoRequestId) return;
+        // AbortError can happen while changing sources; don't mask real errors.
+        if (err && err.name === 'AbortError') return;
+        setBirthdayVideoStatus('Tap PLAY to start your birthday wish.', {show:true,retry:true,link:true,help:true});
+      });
+    }
+    videoLoadingTimeout = setTimeout(() => {
+      if (requestId === activeVideoRequestId && video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        setBirthdayVideoStatus('Still loading. If the video stays blank, open it directly or start the website using START_WEBSITE.bat.', {show:true,retry:true,link:true,help:true});
+      }
+    }, 7000);
+  }
+
+  function closeVideoPlayer() {
+    ++activeVideoRequestId;
+    if (videoLoadingTimeout) clearTimeout(videoLoadingTimeout);
+    const video = document.getElementById('birthday-video');
+    video.pause();
+    // Release memory for the previous clip while retaining the local file.
+    video.removeAttribute('src');
+    video.load();
+    setBirthdayVideoStatus('', {show:false});
+    const overlay = document.getElementById('video-overlay');
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  }
+
+</script></main>
+
+</body></html>
